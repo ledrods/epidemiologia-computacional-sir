@@ -4,22 +4,44 @@
 \subsection{Objetivo Geral}
 
 Desenvolver e calibrar um modelo compartimental SEIR-SEI, com períodos de latência no humano e no mosquito
-e o vetor \textit{Aedes aegypti} como população explícita, para o monitoramento da chikungunya no Recife, usando as
+e o vetor \textit{Aedes aegypti} como população explícita, para o monitoramento da chikungunya em Recife, usando as
 notificações de 2015 a 2025 e o inquérito sorológico de 2018 e 2019.
 
 \subsection{Objetivos Específicos}
 
+O núcleo (OE1 a OE3) é um trabalho completo por si só: entrega o modelo calibrado à primeira onda, com a
+imunidade e a fração de notificação estimadas, ou mostra que a sazonalidade sozinha não reconcilia o ritmo
+e o tamanho da onda. A extensão (OE4 a OE6) é a continuidade, decidida no marco do mês 4 (Seção
+\ref{sec:cronograma}).
+
+\textbf{Núcleo}
 \begin{itemize}
+  \setlength{\itemsep}{2pt}
   \item \textbf{OE1} Formular o modelo SEIR-SEI e derivar seus números de reprodução, sua taxa de
-  crescimento inicial e a eficácia crítica do controle vetorial.
-  \item \textbf{OE2} Organizar a série de casos prováveis de chikungunya por semana e por distrito sanitário
-  a partir dos dados abertos da Prefeitura do Recife.
-  \item \textbf{OE3} Calibrar o modelo à primeira onda, de 2015 e 2016, estimando o número de reprodução, a
+  crescimento inicial e a eficácia crítica do controle vetorial. \textit{Critério:} o script de conferência
+  confirma cada expressão contra a simulação.
+  \item \textbf{OE2} Organizar a série de casos prováveis por semana e por distrito sanitário.
+  \textit{Critério:} série publicada, conferida contra a tabela anual e o boletim de 2021, com os códigos
+  antigos confirmados com a vigilância ou documentados como limitação.
+  \item \textbf{OE3} Calibrar o modelo à primeira onda, estimando o número de reprodução, a
   fração de notificação e a sazonalidade do vetor, com a soroprevalência medida como restrição.
-  \item \textbf{OE4} Estender o modelo para grupos da cidade, por distrito sanitário ou por estrato
-  socioeconômico, e testar se a heterogeneidade explica a soroprevalência de 36\% e a onda de 2021.
-  \item \textbf{OE5} Avaliar cenários de controle vetorial com o modelo calibrado, variando a eficácia e o
-  momento de início.
-  \item \textbf{OE6} Divulgar os resultados em repositório aberto, relatório técnico e painel de
-  monitoramento.
+  \textit{Critério:} o modelo sazonal reconcilia a série semanal, com cerca de 90\% das semanas
+  dentro do intervalo de predição de 90\%, e a soroprevalência, dentro do intervalo do inquérito, de
+  32,6\% a 38,9\%, e o teste fora da amostra indica se a estação explica o crescimento mais rápido de
+  2021; ou o perfil de verossimilhança mostra que a sazonalidade sozinha não basta, o que motiva o OE4.
+\end{itemize}
+
+\textbf{Extensão}
+\begin{itemize}
+  \setlength{\itemsep}{2pt}
+  \item \textbf{OE4} Estender o modelo para grupos da cidade, por distrito sanitário ou pelos estratos
+  socioeconômicos do inquérito. \textit{Critério:} reproduz a soroprevalência de cada estrato dentro do
+  intervalo do inquérito e gera a onda de 2021 sem supor perda de imunidade.
+  \item \textbf{OE5} Avaliar cenários de controle vetorial, variando a eficácia e o momento de início.
+  \textit{Critério:} taxa de ataque, pico e casos evitados com a incerteza da calibração, e eficácia
+  crítica simulada igual a $1 - 1/R_{hh}$ para o $R_{hh}$ da estação de maior transmissão,
+  com densidade $\bar{m}(1 + \delta)$.
+  \item \textbf{OE6} Divulgar os resultados em repositório aberto, relatório técnico e painel.
+  \textit{Critério:} um comando regenera e confere todos os números, e o painel se atualiza com um novo
+  arquivo anual do portal sem mudança de código.
 \end{itemize}

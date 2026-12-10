@@ -1,67 +1,49 @@
 \section{Trabalhos Relacionados}
 \label{sec:trabalhos_relacionados}
 
-\subsection{Modelos compartimentais e doenças transmitidas por mosquitos}
+\subsection{Modelos para doenças transmitidas por mosquitos}
 
-O modelo SIR de \citeonline{kermack1927} divide a população em suscetíveis, infectados e recuperados e
-mostra que um surto só acontece quando o número básico de reprodução, $R_0$, passa de 1. Para doenças
-transmitidas por mosquitos, a base teórica é a de Ross e Macdonald, que representa a transmissão como um
-ciclo entre humanos e mosquitos e mostra que ela é proporcional à densidade de mosquitos por pessoa e muito
-sensível à sobrevivência do mosquito adulto \cite{smith2012}. Essa teoria orienta até hoje o controle
-vetorial.
+O modelo SIR de \citeonline{kermack1927} mostra que há um limiar de densidade para o surto. Na teoria de Ross e Macdonald, a transmissão é um ciclo entre humanos e
+mosquitos, proporcional à densidade de mosquitos por pessoa e sensível à sobrevivência do mosquito adulto
+\cite{smith2012}. \citeonline{yakob2013} ajustaram um modelo com humanos e mosquitos à epidemia da ilha da
+Reunião, em 2006, e mostraram que o período latente no humano e o período pré-patente no mosquito
+alteram o pico e o tamanho final da epidemia. \citeonline{manore2014} reuniram os parâmetros
+de modelos SEIR-SEI de dengue e chikungunya para os dois vetores. As estimativas do número básico de reprodução, $R_0$, reunidas por
+\citeonline{haider2020} para surtos transmitidos por \textit{Aedes} têm média de 3,4, sem nenhuma do
+Brasil. Depois dessa revisão, \citeonline{moreira2023} estimaram $R_0 = 1{,}56$ para o estado do Rio de
+Janeiro pelo crescimento dos casos no início de 2016, supondo um intervalo de geração com média de 14 dias.
+O artigo não diz se esse intervalo inclui a passagem pelo mosquito, e por isso o valor não é comparado aqui
+com o número de reprodução de humano para humano.
 
-\subsection{Modelos hospedeiro e vetor para a chikungunya}
+\subsection{A chikungunya no Brasil e em Recife}
 
-\citeonline{yakob2013} ajustaram um modelo determinístico com humanos e mosquitos à grande epidemia da ilha
-da Reunião, em 2006, e estimaram $R_0$ de 4,1. Mesmo simples, o modelo reproduziu o pico e o tamanho final
-da epidemia, e a análise de sensibilidade mostrou que a latência humana e o tempo de incubação no mosquito
-pesam muito no ajuste, o que justifica representá-los separadamente. \citeonline{manore2014} compararam
-dengue e chikungunya em \textit{Aedes aegypti} e \textit{Aedes albopictus} com modelos SEIR-SEI,
-reunindo os parâmetros da literatura para os dois vetores. O trabalho também deixa clara uma distinção
-que afeta a leitura de qualquer estimativa de $R_0$: o valor calculado pela matriz de próxima geração é a
-raiz quadrada do número de reprodução de humano para humano.
+A linhagem asiática foi notificada pela primeira vez nas Américas em outubro de 2013, em Saint
+Martin, e se espalhou pela região; a linhagem ECSA entrou no Brasil por Feira de Santana, na Bahia, em
+2014 \cite{faria2016}. Em Paulista, na Região
+Metropolitana do Recife, a chikungunya substituiu a zika entre os pacientes febris de uma unidade de pronto
+atendimento a partir de agosto de 2015 \cite{magalhaes2017}. A fração infectada vai de 11,8\% numa comunidade de Salvador
+\cite{anjos2020} a 57\% nos setores de maior incidência de Feira de Santana \cite{dias2018}. Em Recife foi de
+35,7\% \cite{braga2023}, e a média nas Américas é de 29\% \cite{skalinski2023}. Em
+Recife, o estrato socioeconômico alto teve 22,3\%, contra cerca de 39\% nos demais \cite{braga2023}, e a
+diferença entre estratos sugere que a mistura na cidade não é homogênea. A imunidade parece duradoura: anticorpos
+neutralizantes persistem por pelo menos 19 anos \cite{nitatpattana2014}, quem os tinha não se infectou em
+dois anos de acompanhamento \cite{srikiatkhachorn2016} e eles reagem com genótipos diferentes, porque o
+vírus tem um só sorotipo \cite{auerswald2018}, ao contrário da dengue, que tem quatro \cite{cdc2026}.
 
-Os parâmetros biológicos têm fontes próprias. A revisão de \citeonline{rudolph2014} estima a incubação da
-chikungunya em humanos em cerca de 3 dias. \citeonline{christofferson2014} mostram que a incubação no
-mosquito tem média próxima de 8 dias para a linhagem ECSA e que usar o tempo mais curto em que o vírus
-aparece na saliva superestima a velocidade da epidemia. A revisão de \citeonline{haider2020} reúne
-estimativas de $R_0$ de surtos transmitidos por \textit{Aedes}, com média de 3,4, mas não traz nenhuma
-estimativa para o Brasil.
+Em Recife, \citeonline{lima2020} previu a distribuição espacial dos casos confirmados de dengue,
+chikungunya e zika, somados por bairro e bimestre de 2013 a 2016, com regressão linear, redes neurais e
+máquina de vetores de suporte, a partir do portal da Prefeitura e de dados climáticos do INMET e da
+APAC, sem equações diferenciais, sem o vetor como compartimento e sem sorologia.
 
-\subsection{A chikungunya no Brasil e no Recife}
+\subsection{Monitoramento, controle e o que esta proposta acrescenta}
 
-A disseminação do vírus pelas Américas a partir de 2013 é descrita por \citeonline{weaver2015}. A
-linhagem ECSA entrou no Brasil por Feira de Santana, na Bahia, em 2014 \cite{faria2016}, e o país teve
-sete ondas epidêmicas até 2022, com recorrência em vários estados \cite{desouza2023}. Na Região
-Metropolitana do Recife, um estudo com pacientes febris de uma unidade de pronto atendimento em Paulista
-detectou o vírus em junho de 2015 e mostrou a chikungunya substituindo a zika a partir de agosto daquele
-ano \cite{magalhaes2017}.
-
-Os inquéritos sorológicos mostram que a fração infectada varia muito entre lugares. Depois das primeiras
-epidemias, foram encontrados 57\% de soropositivos em setores de Feira de Santana \cite{dias2018}, 11,8\%
-numa comunidade de Salvador \cite{anjos2020} e 35,7\% no Recife, com 22,3\% no estrato socioeconômico alto e
-cerca de 39\% nos estratos intermediário e baixo \cite{braga2023}. Uma meta-análise estima 29\% em média
-nas Américas \cite{skalinski2023}. Essa variação é um argumento direto contra a hipótese de mistura
-homogênea.
-
-A hipótese de imunidade permanente, ao contrário, tem bom apoio. Anticorpos neutralizantes persistem por
-décadas \cite{nitatpattana2014}, protegem contra novas infecções \cite{srikiatkhachorn2016} e reagem com
-genótipos diferentes, o que confirma que o vírus tem um só sorotipo \cite{auerswald2018}. É uma diferença
-importante em relação à dengue, que tem quatro tipos de vírus \cite{cdc2026}.
-
-\subsection{Monitoramento e controle}
-
-O InfoDengue estima a transmissão de arboviroses em centenas de municípios brasileiros a partir das
-notificações, corrigindo o atraso de notificação e calculando o número de reprodução efetivo
-\cite{codeco2018}. É uma ferramenta estatística, que não representa o mosquito nem a imunidade acumulada.
-Sobre o controle, a revisão sistemática de \citeonline{bowman2016} encontrou poucos ensaios randomizados
-que mediram o efeito do controle vetorial sobre a incidência de dengue e concluiu que a evidência é fraca
-e pouco padronizada, embora o manejo ambiental comunitário com tampas nos reservatórios tenha mostrado
-efeito. Por isso a eficácia de uma campanha deve ser tratada como incerta e explorada em cenários.
-
-\subsection{O que esta proposta acrescenta}
-
-Os modelos hospedeiro e vetor da literatura foram ajustados a outros lugares, e as ferramentas de
-monitoramento usadas no Brasil não são mecanísticas. Esta proposta junta as duas coisas para o Recife: um
-modelo SEIR-SEI calibrado com a série local de notificações e com o inquérito sorológico da própria cidade,
-capaz de estimar a imunidade remanescente e de comparar estratégias de controle.
+O InfoDengue estima o número de reprodução efetivo a partir das notificações, corrigindo o atraso
+de notificação \cite{codeco2018}, sem modelar mecanisticamente o ciclo entre humanos e mosquitos. Na dengue, transmitida pelo
+mesmo vetor, a evidência sobre o efeito do controle vetorial na incidência é fraca e pouco padronizada
+\cite{bowman2016}, e a eficácia será explorada em cenários. O precedente de método mais próximo
+é o de \citeonline{kucharski2016}, para o zika na Polinésia Francesa: um modelo com humanos e mosquitos,
+casos semanais com verossimilhança binomial negativa e, numa análise de sensibilidade, a soroprevalência
+como termo adicional da verossimilhança. Com a taxa de ataque restrita pela sorologia, o modelo não
+reproduziu a curva epidêmica de Taiti, e os autores apontam a estrutura populacional não representada como
+possível causa. A contribuição desta proposta não é o método, e sim sua aplicação a Recife, com a série
+local de notificações e o inquérito sorológico da própria cidade.

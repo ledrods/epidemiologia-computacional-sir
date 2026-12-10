@@ -102,22 +102,13 @@ paper/                mini paper da entrega do Módulo I, mantido como registro
 
 ## Uso de inteligência artificial
 
-A disciplina exige que todo uso de IA seja identificado. Este trabalho usou o assistente de programação
-Claude Code, com o modelo de linguagem Claude Opus 5.5, da Anthropic, em três frentes:
+A disciplina exige que todo uso de IA seja identificado. O texto da proposta e dos artigos foi escrito pelo autor. Este trabalho usou o assistente de programação Claude Code, com os modelos de linguagem Claude Opus 5.5 e Claude Sonnet 5.5, da Anthropic, em três frentes:
 
-- **Código.** Escrita e revisão do código em R dos modelos, dos cenários, do tratamento dos dados e das
-  figuras, e do script que confere os resultados contra as expressões analíticas.
-- **Referências.** Busca de literatura e conferência das referências nas fontes primárias. Nessa
-  conferência foi encontrada e corrigida uma citação errada da versão anterior, que atribuía o R0 de 3,4
-  a outros autores.
-- **Texto.** Complementação e ajuste da redação a partir do texto base elaborado pelo autor, e revisão de
-  trechos da proposta e dos notebooks.
+Texto. Apenas correção do texto escrito pelo autor: ortografia, concordância, pontuação, ritmo das frases e grau de certeza das afirmações, seguindo uma lista de revisão do autor, sem acrescentar conteúdo, argumentos ou resultados.
+Código. Escrita e revisão do código em R dos modelos, dos cenários, do tratamento dos dados e das figuras, e do script que confere os resultados contra as expressões analíticas.
+Referências. Busca de literatura e conferência das referências nas fontes primárias. Nessa conferência foi encontrada e corrigida uma citação errada da versão anterior, que atribuía o R0 de 3,4 a outros autores.
 
-Os resultados numéricos não foram gerados pela ferramenta: todos vêm do código do repositório, que os
-confere contra as expressões analíticas sempre que as figuras são regeneradas. A exploração da estrutura
-dos arquivos do portal de dados abertos, as decisões de modelagem, a escolha dos parâmetros e a
-interpretação dos resultados foram realizadas pelo autor, que conferiu as referências citadas e é
-responsável por todo o conteúdo. A declaração formal está na proposta, em `proposta/sections/UsoIA.tex`.
+Os resultados numéricos vêm do código do repositório, revisado pelo autor, que os confere contra as expressões analíticas sempre que as figuras são regeneradas. As decisões de modelagem, a escolha dos parâmetros, a interpretação dos resultados e a redação são do autor, responsável por todo o conteúdo. Os prompts usados a partir de 10/12/2026 estão em prompts/PROMPTS.md. A declaração formal está na proposta, em `proposta/sections/UsoIA.tex`.
 
 ## Entrega do Módulo I
 
