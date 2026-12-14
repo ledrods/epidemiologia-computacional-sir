@@ -110,11 +110,11 @@ Brasil.
 
 \subsection{A chikungunya no Brasil e em Recife}
 
-Em Recife, a fração infectada foi de 35,7\% \cite{braga2023}, e a média nas Américas é de 29\% \cite{skalinski2023}. Em
+Em Recife, a fração infectada foi de 35,7\% \cite{braga2023}. Em
 Recife, o estrato socioeconômico alto teve 22,3\%, contra cerca de 39\% nos demais \cite{braga2023}, e a
 diferença entre estratos sugere que a mistura na cidade não é homogênea. A imunidade parece duradoura: anticorpos
 neutralizantes persistem por pelo menos 19 anos \cite{nitatpattana2014}, quem os tinha não se infectou em
-dois anos de acompanhamento \cite{srikiatkhachorn2016} e o vírus tem um só sorotipo \cite{auerswald2018}.
+dois anos de acompanhamento \cite{srikiatkhachorn2016}.
 
 Em Recife, \citeonline{lima2020} previu a distribuição espacial dos casos confirmados de dengue,
 chikungunya e zika, somados por bairro e bimestre de 2013 a 2016, com regressão linear, redes neurais e
@@ -228,9 +228,7 @@ $m$, mosquitos por humano & 4,42 & & escolhido para $R_{hh} = 3{,}4$ \\
 
 \textbf{Densidade de mosquitos.} A densidade de mosquitos por pessoa, $m$, não é medida em Recife. Ela foi
 fixada para que o número de reprodução de humano para humano, $R_{hh}$, seja 3,4, a média reunida por
-\citeonline{haider2020}, apenas como valor de partida, a ser estimado na calibração. Fixa-se $m$ porque a densidade
-de mosquitos varia entre cidades e estações \cite{coutinho2025} e porque $R_{hh}$ é proporcional a ele
-\cite{smith2012}.
+\citeonline{haider2020}, apenas como valor de partida, a ser estimado na calibração. Fixa-se $m$ porque $R_{hh}$ é proporcional a ele \cite{smith2012}.
 
 \textbf{Números de reprodução.} Um humano infectado recebe $a m$ picadas por dia, cada uma infecta o
 mosquito com probabilidade $c$, e isso dura $1/\gamma$ dias: são $R_{vh} = a c m / \gamma$ mosquitos
@@ -268,8 +266,7 @@ $r = 0{,}0208$ por dia (intervalo de confiança de 95\% de 0,0183 a 0,0232), dob
 conversão de $r$ em número de reprodução depende do intervalo de geração, o tempo entre uma infecção e a que
 ela causa \cite{wallinga2007}. No SIR esse intervalo é exponencial com média $1/\gamma$, e
 $r = \gamma(R_0 - 1)$ dá $R_0 = 1{,}12$. No SEIR-SEI as latências e a vida do mosquito alongam a geração, e
-o mesmo $r$, lido pelo maior autovalor do sistema linearizado, exige $R_{hh} = 1{,}71$ (Tabela
-\ref{tab:estimativas}).
+o mesmo $r$, lido pelo maior autovalor do sistema linearizado, exige $R_{hh} = 1{,}71$.
 
 \begin{figure}[ht]
 \centering
@@ -278,23 +275,6 @@ o mesmo $r$, lido pelo maior autovalor do sistema linearizado, exige $R_{hh} = 1
 \label{fig:ondas}
 \end{figure}
 
-\begin{table}[ht]
-\centering
-\caption{Estimativas do número de reprodução de humano para humano e a taxa de ataque que cada uma implica
-pela relação de tamanho final sob mistura homogênea, exata no SIR.}
-\label{tab:estimativas}
-\small
-\begin{tabular}{lcc}
-\toprule
-\textbf{Origem} & \textbf{$R_{hh}$} & \textbf{Taxa de ataque} \\
-\midrule
-Média internacional \cite{haider2020} & 3,40 & 96\% \\
-Crescimento observado, lido pelo SEIR-SEI & 1,71 & 69\% \\
-Inquérito sorológico \cite{braga2023} & 1,24 & 36\% \\
-Crescimento observado, lido pelo SIR & 1,12 & 21\% \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \textbf{O SEIR-SEI diante do SIR.} Com o mesmo $R_{hh} = 3{,}4$, o crescimento simulado do SEIR-SEI, 0,0534
 por dia, coincide com o autovalor do sistema linearizado, 0,0533, e o pico tem 115.189 infectados, contra
@@ -333,7 +313,7 @@ prováveis em 2021 \\
 
 \textbf{Tamanho (pontos 1, 4 e 9).} Pela relação de tamanho final do SIR, $1 - a = e^{-R_0 a}$, que não tem
 solução fechada e é resolvida numericamente \cite{kermack1927}, os 35,7\% do inquérito correspondem a
-$R_0 = -\ln(1 - a)/a = 1{,}24$ sob mistura homogênea. A relação é aproximada no SEIR-SEI (Tabela \ref{tab:estimativas}). Sem nascimentos nem perda de
+$R_0 = -\ln(1 - a)/a = 1{,}24$ sob mistura homogênea.  Sem nascimentos nem perda de
 imunidade, sob mistura homogênea, o surto do SIR deixaria o $R$ efetivo em 0,13, sem espaço para 2021, mas o
 inquérito indica que cerca de 64\% dos moradores de 5 a 65 anos não tinham sido infectados até 2018 e 2019, margem que
 permitiria uma nova onda sem reinfecção. A soroprevalência entra como restrição na calibração proposta na Seção~\ref{sec:objetivos}.
