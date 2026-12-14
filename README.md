@@ -1,10 +1,47 @@
-# Chikungunya no Recife: do SIR ao modelo com vetor
+# Chikungunya em Recife: do SIR ao modelo com vetor
 
 Trabalho da disciplina Elementos de Epidemiologia Computacional, BSI UFRPE. Começou como a atividade do
-Módulo I, uma simulação do modelo SIR clássico para a introdução do vírus chikungunya no Recife, e virou
-a base de uma proposta de projeto de pesquisa com um modelo SEIR-SEI, que tem períodos de latência no
-humano e no mosquito e o *Aedes aegypti* como população explícita. Tudo é implementado em R com
-`deSolve`, seguindo a estrutura dos cadernos do curso.
+Módulo I, uma simulação do modelo SIR clássico para a introdução do vírus chikungunya em Recife, virou uma
+proposta de projeto de pesquisa com um modelo SEIR-SEI, que tem períodos de latência no humano e no
+mosquito e o *Aedes aegypti* como população explícita, e terminou no artigo
+**"O que os modelos SIR e SEIR-SEI explicam das ondas de chikungunya em Recife"**, em `artigo/`. Tudo é
+implementado em R com `deSolve`, seguindo a estrutura dos cadernos do curso.
+
+## Linha do tempo da pesquisa
+
+| Data | Etapa | O que foi feito | Onde está |
+| --- | --- | --- | --- |
+| 10/09/2026 | Módulo I | SIR clássico para Recife, dez cenários de taxas, controle vetorial e mini paper | tag `modulo-1`, `paper/` |
+| 21/10/2026 | Proposta de projeto | Dados do portal da Prefeitura, crescimento observado, modelo SEIR-SEI e comparação com a onda de 2021 | `proposta/`, `notebooks/02_dados_e_modelo_vetorial.ipynb` |
+| 10/11 a 12/11/2026 | Revisão da proposta | Revisão de estilo, grau de certeza das afirmações e conferência das referências | `proposta/` |
+| 14/12/2026 | Artigo final | Proposta reorganizada em artigo no template SBC, com no máximo 10 páginas | `artigo/` |
+
+### Introdução
+
+Recife teve duas epidemias de chikungunya, uma em 2015 e 2016, com 9.989 casos prováveis, e outra em 2021,
+com 16.014. Um inquérito sorológico de 2018 e 2019 encontrou anticorpos em 35,7% dos moradores de 5 a 65
+anos (Braga et al., 2023). A pergunta do trabalho é o que um modelo compartimental homogêneo consegue
+explicar dessas ondas e onde ele falha.
+
+### Desenvolvimento
+
+1. **SIR de partida.** Com o R0 de 3,4 da literatura (Haider et al., 2020), o SIR prevê 96% de infectados e
+   o pico em 38 dias, contra 35,7% no inquérito e de seis a sete meses observados até o pico.
+2. **Dados.** As notificações do portal de dados abertos viram séries de casos prováveis por semana, ano e
+   distrito sanitário, conferidas contra os números divulgados pela Prefeitura em 2021.
+3. **SEIR-SEI.** O modelo com latência no humano e no mosquito e o vetor explícito tem os números de
+   reprodução e a taxa de crescimento conferidos contra as expressões analíticas.
+4. **Comparação.** Os dois modelos são postos diante de nove pontos observados em Recife
+   (`results/modelo_contra_dados.csv`).
+
+### Conclusão
+
+Com parâmetros fixos e mistura homogênea, nem o SIR nem o SEIR-SEI reproduzem ao mesmo tempo o ritmo e o
+tamanho da primeira onda. O mosquito e a latência aproximam o tempo até o pico (271 dias no SEIR-SEI, contra
+38 no SIR e pelo menos 217 observados), mas não o tamanho: ajustado ao crescimento observado, o SEIR-SEI
+chega a 67,6% de infectados, quase o dobro dos 35,7% do inquérito. As divergências apontam a sazonalidade do
+vetor, a heterogeneidade entre grupos e a fração de notificação como os componentes que faltam, que ficam
+como trabalhos futuros.
 
 ## Resultados principais
 
@@ -16,30 +53,43 @@ humano e no mosquito e o *Aedes aegypti* como população explícita. Tudo é im
 | Infectados no pico | 515.090 | 115.189 |
 | Taxa de ataque final | 96,2 por cento | 94,9 por cento |
 
-Diante dos dados do Recife:
+Diante dos dados de Recife:
 
 - Os casos prováveis da primeira onda cresceram 0,021 por dia entre setembro de 2015 e janeiro de 2016,
   com pico na semana de 14 de fevereiro de 2016. Para crescer nesse ritmo, o SIR precisaria de R0 = 1,12 e
   o SEIR-SEI de 1,71.
-- O inquérito sorológico de 2018 e 2019 (Braga et al., 2023) encontrou 35,7 por cento da população com
-  anticorpos, o que corresponde a R0 = 1,24 sob mistura homogênea.
+- O inquérito de 35,7 por cento corresponde a R0 = 1,24 sob mistura homogênea.
 - A onda de 2021 cresceu 0,046 por dia, 2,2 vezes mais rápido que a primeira, no início da estação
   chuvosa. Lida pelo SEIR-SEI, com no máximo 64,3 por cento de suscetíveis, ela exige R0 de pelo menos
-  4,56. A razão entre os casos de 2021 e os da primeira onda variou de 0,72 a 3,04 entre os distritos
-  sanitários, contra 1,6 na cidade.
-- Comparados com nove pontos observados, o SIR diverge em seis e o SEIR-SEI em cinco
-  (`results/modelo_contra_dados.csv`). As divergências apontam sazonalidade, heterogeneidade entre grupos
-  e fração de notificação como os componentes que faltam.
-- Os números do portal batem com os divulgados pela Prefeitura em 2021: 15.058 casos prováveis no recorte
-  do boletim, contra 14.926 noticiados na época.
+  4,56. A razão entre os casos de 2021 e os da primeira onda variou de 0,72 a 2,57 entre os seis distritos
+  sanitários identificados, contra 1,6 na cidade.
+- Comparados com nove pontos observados, o SIR diverge em seis e o SEIR-SEI em cinco.
 - O SIR revisado cobre os três regimes de taxas (β > γ, β = γ, γ > β), confere cada resultado com a
   teoria, mede a eficácia crítica do controle vetorial (70,6 por cento) e o efeito da data de início.
+
+## Como o repositório funciona
+
+```mermaid
+flowchart LR
+    P["Portal de dados abertos<br/>da Prefeitura do Recife"] -->|scripts/baixar_dados.R| RAW["data/raw/<br/>registros individuais<br/>(fora do git)"]
+    RAW -->|R/dados.R| PROC["data/processed/<br/>casos por semana,<br/>ano e distrito"]
+    CFG["R/config.R<br/>população, parâmetros,<br/>sorologia"] --> MOD
+    PROC --> MOD["R/sir_model.R<br/>R/seir_sei_model.R<br/>R/solver.R"]
+    MOD --> MET["R/metrics.R<br/>R/scenarios.R<br/>conferência analítica"]
+    MET -->|scripts/render_figures.R| OUT["figures/<br/>results/"]
+    OUT --> NB["notebooks/"]
+    OUT --> PROP["proposta/<br/>template BSI"]
+    OUT --> ART["artigo/<br/>template SBC"]
+```
+
+O `render_figures.R` é o centro: ele roda os modelos, confere cada número contra a teoria, para a execução
+se algum valor divergir e grava as figuras e as tabelas que os notebooks, a proposta e o artigo usam.
 
 ## Como reproduzir
 
 ```bash
 Rscript scripts/setup.R            # instala deSolve, reshape2, ggplot2, scales, patchwork e jsonlite
-Rscript scripts/baixar_dados.R     # baixa as notificações do portal do Recife e gera data/processed/
+Rscript scripts/baixar_dados.R     # baixa as notificações do portal de Recife e gera data/processed/
 Rscript scripts/render_figures.R   # gera figures/ e results/, conferindo tudo contra a teoria
 bash scripts/build_proposta.sh     # compila proposta/main.pdf
 bash scripts/montar_overleaf.sh    # copia para overleaf/ e overleaf.zip só o que o Overleaf precisa
@@ -76,10 +126,12 @@ IRkernel::installspec()
 R/                    modelos, integração, métricas, cenários, dados e figuras
 scripts/              instalação, download dos dados, renderização e build da proposta
 notebooks/            os dois notebooks do estudo e os cadernos originais do curso
-data/processed/       casos de chikungunya do Recife por semana, ano e distrito
+data/processed/       casos de chikungunya de Recife por semana, ano e distrito
 figures/              figuras geradas
 results/              tabelas geradas em CSV
-proposta/             proposta de projeto no template BSI, em LaTeX
+proposta/             proposta de projeto no template BSI, em LaTeX, como registro
+artigo/               artigo final no template SBC (entrega de 14/12/2026)
+prompts/              prompts de IA usados a partir de 10/12/2026
 paper/                mini paper da entrega do Módulo I, mantido como registro
 ```
 
@@ -98,17 +150,33 @@ paper/                mini paper da entrega do Módulo I, mantido como registro
 | Notebook | Conteúdo |
 | --- | --- |
 | `01_sir_chikungunya_recife.ipynb` | O SIR revisado, respondendo aos seis itens do enunciado e às anotações da professora |
-| `02_dados_e_modelo_vetorial.ipynb` | Dados do Recife, taxa de crescimento, o modelo SEIR-SEI e a comparação com a onda de 2021 |
+| `02_dados_e_modelo_vetorial.ipynb` | Dados de Recife, taxa de crescimento, o modelo SEIR-SEI e a comparação com a onda de 2021 |
+
+## Artigo
+
+O artigo final está em `artigo/main.tex`, com as referências em `artigo/referencias.bib`. Ele segue o
+template SBC indicado pela disciplina, que fornece `sbc-template.sty` e `sbc.bst`, e usa a figura
+`figures/fig18_duas_ondas.png`. Para compilar fora do Overleaf, copie esses arquivos para `artigo/`.
 
 ## Uso de inteligência artificial
 
-A disciplina exige que todo uso de IA seja identificado. O texto da proposta e dos artigos foi escrito pelo autor. Este trabalho usou o assistente de programação Claude Code, com os modelos de linguagem Claude Opus 5.5 e Claude Sonnet 5.5, da Anthropic, em três frentes:
+A disciplina exige que todo uso de IA seja identificado. O texto da proposta e do artigo foi escrito pelo
+autor. Este trabalho usou o assistente de programação Claude Code, com os modelos de linguagem Claude Opus
+5.5 e Claude Sonnet 5.5, da Anthropic, em três frentes:
 
-Texto. Apenas correção do texto escrito pelo autor: ortografia, concordância, pontuação, ritmo das frases e grau de certeza das afirmações, seguindo uma lista de revisão do autor, sem acrescentar conteúdo, argumentos ou resultados.
-Código. Escrita e revisão do código em R dos modelos, dos cenários, do tratamento dos dados e das figuras, e do script que confere os resultados contra as expressões analíticas.
-Referências. Busca de literatura e conferência das referências nas fontes primárias. Nessa conferência foi encontrada e corrigida uma citação errada da versão anterior, que atribuía o R0 de 3,4 a outros autores.
+- **Texto.** Apenas correção e organização do texto escrito pelo autor, e tradução do resumo para o inglês.
+  A ferramenta não acrescentou conteúdo, argumentos nem resultados ao texto.
+- **Código.** Escrita e revisão do código em R dos modelos, dos cenários, do tratamento dos dados e das
+  figuras, e do script que confere os resultados contra as expressões analíticas.
+- **Referências.** Busca de literatura e conferência das referências nas fontes primárias. Nessa
+  conferência foi encontrada e corrigida uma citação errada da versão anterior, que atribuía o R0 de 3,4 a
+  outros autores.
 
-Os resultados numéricos vêm do código do repositório, revisado pelo autor, que os confere contra as expressões analíticas sempre que as figuras são regeneradas. As decisões de modelagem, a escolha dos parâmetros, a interpretação dos resultados e a redação são do autor, responsável por todo o conteúdo. Os prompts usados a partir de 10/12/2026 estão em prompts/PROMPTS.md. A declaração formal está na proposta, em `proposta/sections/UsoIA.tex`.
+Os resultados numéricos vêm do código do repositório, revisado pelo autor, que os confere contra as
+expressões analíticas sempre que as figuras são regeneradas. As decisões de modelagem, a escolha dos
+parâmetros, a interpretação dos resultados e a redação são do autor, responsável por todo o conteúdo. Os
+prompts usados a partir de 10/12/2026 estão em `prompts/PROMPTS.md`. A declaração formal está no artigo,
+em `artigo/main.tex`.
 
 ## Entrega do Módulo I
 
