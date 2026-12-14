@@ -44,11 +44,10 @@ dados agregados estão num repositório aberto e reprodutível.
 Chikungunya is an arboviral disease transmitted by \textit{Aedes aegypti}. Recife had two epidemics, one
 between 2015 and 2016 and another in 2021. Using the international mean reproduction number compiled by
 \cite{haider2020}, an SIR model predicts that 96\% of the population becomes infected and that the peak
-comes 38 days after the first case, but the 2018--2019 serological survey measured 36\% infected and the
+comes 38 days after the first case, but the 2018 and 2019 serological survey measured 36\% infected and the
 first wave took six to seven months to peak. An SEIR-SEI model, with latency in humans and mosquitoes and
 the vector as an explicit population, brings the time to peak closer, but with time-invariant parameters and
-fitted to the growth of notifications it still reaches 67.6\% infected. Compared at nine points with the
-2015--2025 series from the city's open data portal and with the survey, the SIR model diverges from the data
+fitted to the growth of notifications it still reaches 67.6\% infected. Compared at nine points with the series from 2015 to 2025 of the city's open data portal and with the survey, the SIR model diverges from the data
 at six and the SEIR-SEI at five: with time-invariant parameters, neither reproduces both the pace and the
 size of the first wave. The divergences point to vector seasonality, heterogeneity between groups and the
 reporting fraction as the missing components. The code and aggregated data are in an open, reproducible
@@ -119,7 +118,7 @@ dois anos de acompanhamento \cite{srikiatkhachorn2016}.
 Em Recife, \citeonline{lima2020} previu a distribuição espacial dos casos confirmados de dengue,
 chikungunya e zika, somados por bairro e bimestre de 2013 a 2016, com regressão linear, redes neurais e
 máquina de vetores de suporte, a partir do portal da Prefeitura e de dados climáticos do INMET e da
-APAC, sem equações diferenciais, sem o vetor como compartimento e sem sorologia.
+APAC. O trabalho não usa equações diferenciais, o vetor como compartimento nem sorologia.
 
 \subsection{Monitoramento, controle e o que este trabalho acrescenta}
 
@@ -135,7 +134,8 @@ local de notificações e o inquérito sorológico da própria cidade.
 \section{Materiais e Métodos}
 \label{sec:metodologia}
 
-O trabalho é computacional. Usa dados secundários e públicos e implementa os modelos em R 4.5.1
+Trata-se de uma pesquisa explicativa, de abordagem quantitativa, feita por análise documental de dados
+secundários e públicos e por modelagem computacional. Os modelos são implementados em R 4.5.1
 \cite{rcore2025} com o pacote \texttt{deSolve} \cite{soetaert2010}. O código fica num repositório
 aberto, \url{https://github.com/ledrods/epidemiologia-computacional-sir}, com dois notebooks que
 detalham o que esta seção resume, e um script regenera as figuras e tabelas conferindo os resultados contra
@@ -173,7 +173,7 @@ A população humana, de tamanho $N_h$ fechado, passa por suscetíveis $S_h$,
 expostos $E_h$ (infectados que ainda não transmitem), infectados $I_h$ e recuperados $R_h$. Os mosquitos,
 $N_v = m N_h$, passam por suscetíveis $S_v$, expostos $E_v$, durante a incubação do vírus, e infectantes
 $I_v$, e nascem e morrem na taxa $\mu_v$. Como em \citeonline{manore2014}, de onde vêm os valores,
-$a$ é o número de vezes que um mosquito picaria um humano por dia se houvesse humanos à vontade, e $b$ e $c$
+$a$ é o número de vezes que um mosquito picaria um humano por dia se houvesse humanos à vontade. Os parâmetros $b$ e $c$
 são as probabilidades de transmissão do mosquito infectante ao humano suscetível e do humano infectante ao
 mosquito suscetível, dada a picada (Figura \ref{fig:diagrama}).
 
@@ -315,9 +315,9 @@ prováveis em 2021 \\
 
 \textbf{Tamanho (pontos 1, 4 e 9).} Pela relação de tamanho final do SIR, $1 - a = e^{-R_0 a}$, que não tem
 solução fechada e é resolvida numericamente \cite{kermack1927}, os 35,7\% do inquérito correspondem a
-$R_0 = -\ln(1 - a)/a = 1{,}24$ sob mistura homogênea.  Sem nascimentos nem perda de
-imunidade, sob mistura homogênea, o surto do SIR deixaria o $R$ efetivo em 0,13, sem espaço para 2021, mas o
-inquérito indica que cerca de 64\% dos moradores de 5 a 65 anos não tinham sido infectados até 2018 e 2019, margem que
+$R_0 = -\ln(1 - a)/a = 1{,}24$ sob mistura homogênea. Sem nascimentos nem perda de
+imunidade, sob mistura homogênea, o surto do SIR deixaria o $R$ efetivo em 0,13, sem espaço para 2021. O
+inquérito, porém, indica que cerca de 64\% dos moradores de 5 a 65 anos não tinham sido infectados até 2018 e 2019, margem que
 permitiria uma nova onda sem reinfecção. A soroprevalência entra como restrição na calibração proposta na Seção~\ref{sec:objetivos}.
 
 \textbf{Ritmo (pontos 2 e 3).} Das primeiras semanas com casos contínuos, em julho de 2015, ao pico
