@@ -157,11 +157,6 @@ IgG em 35,7\% (intervalo de confiança de 95\% de 32,6\% a 38,9\%). O
 inquérito estima quantas pessoas já foram infectadas, o que ajuda a separar a transmissão da
 subnotificação.
 
-\paragraph{Aspectos éticos.} O trabalho usa apenas dados secundários e não tem contato com participantes. Os
-arquivos do portal trazem campos que permitem identificar pessoas, como endereço; eles ficam guardados
-apenas localmente, e o trabalho publica somente contagens agregadas por semana e por distrito. O trabalho
-não foi submetido ao Comitê de Ética em Pesquisa da UFRPE, e o enquadramento pela Resolução CNS 738/2024
-\cite{cns738} deve ser confirmado com ele antes das próximas etapas.
 
 
 \textbf{O SIR de partida.}
@@ -180,18 +175,15 @@ $N_v = m N_h$, passam por suscetíveis $S_v$, expostos $E_v$, durante a incubaç
 $I_v$, e nascem e morrem na taxa $\mu_v$. Como em \citeonline{manore2014}, de onde vêm os valores,
 $a$ é o número de vezes que um mosquito picaria um humano por dia se houvesse humanos à vontade, e $b$ e $c$
 são as probabilidades de transmissão do mosquito infectante ao humano suscetível e do humano infectante ao
-mosquito suscetível, dada a picada.
+mosquito suscetível, dada a picada (Figura \ref{fig:diagrama}).
 
-\begin{align}
-\frac{dS_h}{dt} &= -a b \frac{I_v}{N_h} S_h, &
-\frac{dE_h}{dt} &= a b \frac{I_v}{N_h} S_h - \sigma_h E_h, \nonumber\\
-\frac{dI_h}{dt} &= \sigma_h E_h - \gamma I_h, &
-\frac{dR_h}{dt} &= \gamma I_h, \nonumber\\
-\frac{dS_v}{dt} &= \mu_v N_v - a c \frac{I_h}{N_h} S_v - \mu_v S_v, &
-\frac{dE_v}{dt} &= a c \frac{I_h}{N_h} S_v - (\sigma_v + \mu_v) E_v, \nonumber\\
-\frac{dI_v}{dt} &= \sigma_v E_v - \mu_v I_v. & &
-\label{eq:seirsei}
-\end{align}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.6\textwidth]{fig15_diagrama_seir_sei.png}
+\caption{Estrutura do modelo SEIR-SEI com os parâmetros da Tabela \ref{tab:parametros}.}
+\label{fig:diagrama}
+\end{figure}
+
 
 \textbf{Os compartimentos escolhidos.} Entra o que altera a transmissão e o que os dados de Recife
 permitem medir: as latências humana e no mosquito, que alongam o intervalo entre uma infecção e a seguinte,
@@ -250,7 +242,7 @@ vale no início do surto, com o controle já em vigor.  No SEIR-SEI o efeito che
 nascimentos e os adultos só diminuem à medida que morrem. Usar $\sqrt{R_{hh}} = 1{,}84$ daria 46\% e
 subestimaria o esforço, porque esse número varia com a raiz de $m$.
 
-\textbf{Conferência do modelo.} O sistema (\ref{eq:seirsei}) já está implementado. No início do surto
+\textbf{Conferência do modelo.} O modelo já está implementado. No início do surto
 quase todos são suscetíveis, e os compartimentos infectados ($E_h$, $I_h$, $E_v$, $I_v$) seguem um sistema
 linear cujo maior autovalor é a taxa de crescimento dos casos, positiva exatamente quando o número de
 reprodução passa de 1 \cite{diekmann2010}. O código confere a conservação das populações, a taxa de
