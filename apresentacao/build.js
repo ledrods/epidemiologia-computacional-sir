@@ -239,7 +239,7 @@ async function icon(name, color) {
     s.addImage({ data: ICONS["FaCircleCheck" + HEX.navy], x: 0.55, y: y + 0.12, w: 0.28, h: 0.28, objectName: "Check " + (i + 1) });
     s.addText([{ text: t + ": ", options: { bold: true, color: C.text2 } }, { text: b, options: { color: C.text1 } }], { x: 1.0, y, w: 5.3, h: 0.52, fontSize: 12, valign: "middle", margin: 0, isTextBox: true, objectName: "Conferência " + (i + 1) });
   });
-  panel(s, { x: 6.6, y: 3.05, w: 2.9, h: 1.95, label: "REPRODUTÍVEL", title: "Se um número diverge, o script para", body: "github.com/ledrods/epidemiologia-computacional-sir", name: "Painel reprodutível" });
+  panel(s, { x: 6.6, y: 3.05, w: 2.9, h: 1.95, label: "REPRODUTÍVEL", title: "Se um número diverge, o script para", body: "github.com/ledrods/\nepidemiologia-computacional-sir", name: "Painel reprodutível" });
   s.addNotes("Do lado da computação, o sistema é um pipeline em R. Um script baixa os arquivos do portal e gera as séries agregadas. Os modelos são resolvidos numericamente com o pacote deSolve. E o ponto central é a conferência: antes de gerar qualquer figura, o código confere os resultados contra o que a teoria prevê. Ele confere que as populações se conservam, que a taxa de crescimento simulada bate com a prevista pelo sistema linearizado, 0,0534 contra 0,0533 por dia, e que não há surto quando o número de reprodução fica abaixo de 1. Se algum valor diverge, o script para. Tudo está no repositório aberto, e um comando regenera todas as figuras e tabelas do artigo.");
 
   // ================= 8. As duas ondas =================
@@ -292,7 +292,7 @@ async function icon(name, color) {
     { text: b, options: { fill: { color: tint[tb] } } },
     { text: r, options: { bold: true, color: HEX.blue } },
   ]));
-  s.addTable(rows, { x: 0.5, y: 1.6, w: 7.0, colW: [2.2, 1.45, 1.45, 1.9], rowH: 0.33, fontSize: 10.5, color: HEX.ink, border: { type: "solid", pt: 0.75, color: HEX.line }, valign: "middle", margin: [0, 0.08, 0, 0.08], objectName: "Tabela nove pontos" });
+  s.addTable(rows, { x: 0.5, y: 1.6, w: 7.0, colW: [2.2, 1.45, 1.45, 1.9], rowH: 0.33, fontSize: 10.5, fontFace: "Calibri", color: HEX.ink, border: { type: "solid", pt: 0.75, color: HEX.line }, valign: "middle", margin: [0, 0.08, 0, 0.08], objectName: "Tabela nove pontos" });
   const leg = [["Diverge dos dados", HEX.badTint], ["Concorda", HEX.okTint], ["Não representa", HEX.naTint]];
   leg.forEach(([t, c], i) => {
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 7.8, y: 1.7 + i * 0.42, w: 0.28, h: 0.28, rectRadius: 0.05, fill: { color: c }, line: { color: HEX.line, width: 0.75 }, objectName: "Legenda " + (i + 1) });
@@ -336,8 +336,8 @@ async function icon(name, color) {
   s.addImage({ data: await ic("FaGithub", HEX.paper), x: 2.5, y: 3.45, w: 0.3, h: 0.3, objectName: "Ícone GitHub" });
   s.addText("github.com/ledrods/epidemiologia-computacional-sir", { x: 2.95, y: 3.3, w: 4.7, h: 0.6, fontSize: 13, bold: true, color: C.background1, valign: "middle", margin: 0, isTextBox: true, objectName: "Repositório" });
   s.addText("Leandro Cesar · Orientadora: Profa. Silvana Bocanegra", { x: 1.0, y: 4.2, w: 8, h: 0.3, align: "center", fontSize: 11.5, color: C.text2, margin: 0, isTextBox: true, objectName: "Créditos" });
-  s.addText("Uso de IA declarado no artigo: correção do texto, apoio no código e na conferência das referências.", { x: 1.0, y: 4.75, w: 8, h: 0.3, align: "center", fontSize: 9.5, italic: true, color: C.text1, margin: 0, isTextBox: true, objectName: "Declaração de IA" });
-  s.addNotes("É isso. O código, os dados agregados e o artigo estão no repositório. Como pede a disciplina, o uso de inteligência artificial está declarado no artigo: correção do texto, apoio no código e na conferência das referências. Obrigado, e fico à disposição para perguntas.");
+  s.addText("Uso de IA declarado no artigo: correção do texto, escrita e revisão do código e conferência das referências.", { x: 1.0, y: 4.75, w: 8, h: 0.3, align: "center", fontSize: 9.5, italic: true, color: C.text1, margin: 0, isTextBox: true, objectName: "Declaração de IA" });
+  s.addNotes("É isso. O código, os dados agregados e o artigo estão no repositório. Como pede a disciplina, o uso de inteligência artificial está declarado no artigo: correção do texto, escrita e revisão do código e conferência das referências. Obrigado, e fico à disposição para perguntas.");
 
   await pres.writeFile({ fileName: "apresentacao_chikungunya.pptx" });
   await applyTheme("apresentacao_chikungunya.pptx", THEME);
