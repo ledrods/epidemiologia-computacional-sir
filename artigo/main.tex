@@ -137,9 +137,8 @@ local de notificações e o inquérito sorológico da própria cidade.
 Trata-se de uma pesquisa explicativa, de abordagem quantitativa, feita por análise documental de dados
 secundários e públicos e por modelagem computacional. Os modelos são implementados em R 4.5.1
 \cite{rcore2025} com o pacote \texttt{deSolve} \cite{soetaert2010}. O código fica num repositório
-aberto, \url{https://github.com/ledrods/epidemiologia-computacional-sir}, com dois notebooks que
-detalham o que esta seção resume, e um script regenera as figuras e tabelas conferindo os resultados contra
-as expressões analíticas.
+aberto, \url{https://github.com/ledrods/epidemiologia-computacional-sir}, onde um script regenera as figuras e
+tabelas.
 
 \subsection{Dados}
 
@@ -240,17 +239,13 @@ picando $a$ vezes por dia, cada picada infectando com probabilidade $b$: são
 $R_{hv} = a b \sigma_v / ((\sigma_v + \mu_v)\mu_v)$ humanos. É a lógica de Ross e Macdonald, em que o
 mosquito precisa sobreviver à incubação para transmitir \cite{smith2012}, na forma de
 \citeonline{manore2014}. Uma volta completa tem duas gerações, e o produto $R_{hh} = R_{hv} R_{vh}$ conta
-os humanos infectados por um humano: é ele que corresponde ao $R_0$ do SIR e governa o tamanho final. O
-$R_0$ da matriz de próxima geração, que é o limiar de estabilidade do equilíbrio sem doença,
-conta uma geração de cada vez, de humano ou de mosquito, e por isso é a média
-geométrica $\sqrt{R_{hh}}$ \cite{manore2014}. Aqui, $R_{vh} = 3{,}18$, $R_{hv} = 1{,}07$, $R_{hh} = 3{,}4$ e
-$\sqrt{R_{hh}} = 1{,}84$.
+os humanos infectados por um humano: é ele que corresponde ao $R_0$ do SIR e governa o tamanho final. Aqui, $R_{vh} = 3{,}18$,
+$R_{hv} = 1{,}07$ e $R_{hh} = 3{,}4$.
 
 \textbf{Eficácia crítica.} Com densidade constante, reduzir a densidade de mosquitos pela fração $e$ leva
 $R_{hh}$ a $(1 - e)R_{hh}$, e o surto deixa de crescer quando $e > 1 - 1/R_{hh} = 70{,}6\%$, limiar que
-vale no início do surto, com o controle já em vigor.  No SEIR-SEI o efeito chega com atraso, porque o controle de criadouros reduz os
-nascimentos e os adultos só diminuem à medida que morrem. Usar $\sqrt{R_{hh}} = 1{,}84$ daria 46\% e
-subestimaria o esforço, porque esse número varia com a raiz de $m$.
+vale no início do surto, com o controle já em vigor. No SEIR-SEI o efeito chega com atraso, porque o controle de criadouros reduz os
+nascimentos e os adultos só diminuem à medida que morrem. 
 
 \textbf{Conferência do modelo.} O sistema (\ref{eq:seirsei}) já está implementado. No início do surto
 quase todos são suscetíveis, e os compartimentos infectados ($E_h$, $I_h$, $E_v$, $I_v$) seguem um sistema
@@ -272,7 +267,7 @@ o mesmo $r$, lido pelo maior autovalor do sistema linearizado, exige $R_{hh} = 1
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.8\textwidth]{fig18_ondas_artigo.png}
+\includegraphics[width=0.75\textwidth]{fig18_ondas_artigo.png}
 \caption{As duas ondas em escala logarítmica, com a fase de crescimento ajustada e os meses mais chuvosos.}
 \label{fig:ondas}
 \end{figure}
