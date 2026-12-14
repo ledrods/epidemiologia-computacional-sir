@@ -26,8 +26,7 @@
 \maketitle
 
 \begin{resumo}
-A chikungunya é uma arbovirose transmitida pelo \textit{Aedes aegypti}. Numa revisão sistemática, 43\% dos
-infectados ainda não tinham se recuperado três meses depois \cite{paixao2018}. Recife teve duas epidemias,
+A chikungunya é uma arbovirose transmitida pelo \textit{Aedes aegypti}.  Recife teve duas epidemias,
 uma entre 2015 e 2016 e outra em 2021. Com a média
 internacional de \citeonline{haider2020} para o número de reprodução, um modelo SIR prevê que 96\% da
 população se infecte e que o pico venha 38 dias após o primeiro caso, mas o inquérito sorológico de 2018 e
@@ -42,8 +41,7 @@ dados agregados estão num repositório aberto e reprodutível.
 \end{resumo}
 
 \begin{abstract}
-Chikungunya is an arboviral disease transmitted by \textit{Aedes aegypti}. In a systematic review, 43\% of
-infected people had not recovered three months later \cite{paixao2018}. Recife had two epidemics, one
+Chikungunya is an arboviral disease transmitted by \textit{Aedes aegypti}.  Recife had two epidemics, one
 between 2015 and 2016 and another in 2021. Using the international mean reproduction number compiled by
 \cite{haider2020}, an SIR model predicts that 96\% of the population becomes infected and that the peak
 comes 38 days after the first case, but the 2018--2019 serological survey measured 36\% infected and the
@@ -217,9 +215,7 @@ ficam de fora por simplificação. Óbitos e hospitalizações são desfechos ca
 \textbf{Parâmetros.} A Tabela \ref{tab:parametros} traz os valores de partida, da compilação de
 \citeonline{manore2014} para o \textit{Aedes aegypti}, com a latência humana de \citeonline{rudolph2014}.
 A incubação no mosquito, 8 dias, é a média estimada por \citeonline{christofferson2014} para a
-linhagem ECSA sem a mutação E1-A226V, associada à epidemia da Reunião, em \textit{Aedes aegypti}. O valor
-corresponde à linhagem ECSA que entrou no Brasil por Feira de Santana \cite{faria2016}, cujos genomas
-sequenciados não têm essa mutação \cite{nunes2015}; \citeonline{manore2014} usam 11 dias.
+linhagem ECSA sem a mutação E1-A226V, a que circula no Brasil; \citeonline{manore2014} usam 11 dias.
 
 \begin{table}[!htb]
 \centering
@@ -264,9 +260,7 @@ $\sqrt{R_{hh}} = 1{,}84$.
 
 \textbf{Eficácia crítica.} Com densidade constante, reduzir a densidade de mosquitos pela fração $e$ leva
 $R_{hh}$ a $(1 - e)R_{hh}$, e o surto deixa de crescer quando $e > 1 - 1/R_{hh} = 70{,}6\%$, limiar que
-vale no início do surto, com o controle já em vigor. É a forma do limiar de imunidade de rebanho,
-$1 - 1/R_0$ sob mistura homogênea \cite{randolph2020}, e da densidade crítica de mosquitos de Ross e
-Macdonald \cite{smith2012}. No SEIR-SEI o efeito chega com atraso, porque o controle de criadouros reduz os
+vale no início do surto, com o controle já em vigor.  No SEIR-SEI o efeito chega com atraso, porque o controle de criadouros reduz os
 nascimentos e os adultos só diminuem à medida que morrem. Usar $\sqrt{R_{hh}} = 1{,}84$ daria 46\% e
 subestimaria o esforço, porque esse número varia com a raiz de $m$.
 
@@ -373,18 +367,11 @@ da amostra, e a notificação, pela estimativa de $\rho$ por onda (Seção~\ref{
 
 \textbf{Heterogeneidade (ponto 6).} Além da diferença entre estratos do inquérito (Seção
 \ref{sec:trabalhos_relacionados}), a razão entre as ondas, 1,6 na cidade com todos os casos, variou de 0,72 a 2,57 entre os
-seis distritos identificados (Figura \ref{fig:distritos}). Os códigos 546 e 547 ficam fora até a
+seis distritos identificados. Os códigos 546 e 547 ficam fora até a
 confirmação com a vigilância, porque uma mudança de códigos entre as ondas produziria variação artificial.
 Com a mesma ressalva, Afogados e Tejipió, o distrito com mais casos em 2015 e 2016, teve menos casos em
 2021. É o que o modelo por grupos da Seção~\ref{sec:objetivos} vai testar.
 
-\begin{figure}[!htb]
-\centering
-\includegraphics[width=0.5\textwidth]{fig19_distritos.png}
-\caption{Razão entre os casos prováveis de 2021 e os da primeira onda em cada distrito sanitário. Os
-códigos 546 e 547 não constam no dicionário do portal e não estão identificados.}
-\label{fig:distritos}
-\end{figure}
 
 \textbf{Notificação e gravidade (pontos 7 e 8).} Os 9.989 casos prováveis da primeira onda são 0,7\% da
 população. Diante da soroprevalência do inquérito, são cerca de 53 infecções por caso provável, supondo que
@@ -415,9 +402,7 @@ As etapas seguintes são:
   \item \textbf{OE3.} Calibrar o modelo à primeira onda, estimando o número de reprodução, a
   fração de notificação e a sazonalidade do vetor, com a soroprevalência medida como restrição. A hipótese é que a queda
 sazonal de $m(t)$ encerre a onda antes de esgotar os suscetíveis, o que reconciliaria ritmo e tamanho sem
-heterogeneidade. Como teste fora da amostra, o modelo
-calibrado na primeira onda vai prever a taxa de crescimento de uma onda que começa na época em que a de
-2021 começou, para comparar com os 0,0458 por dia observados.
+heterogeneidade.
   \item \textbf{OE4.} Estender o modelo para grupos da cidade, por distrito sanitário ou pelos estratos
   socioeconômicos do inquérito.
   \item \textbf{OE5.} Avaliar cenários de controle vetorial, variando a eficácia e o momento de início.
@@ -430,15 +415,17 @@ O texto deste trabalho foi escrito pelo autor. Como a disciplina exige que todo 
 artificial seja identificado, registra-se aqui o uso do assistente de programação Claude Code, com os
 modelos de linguagem Claude Opus 5.5 e Claude Sonnet 5.5, da empresa Anthropic \cite{anthropic2026}.
 
-\begin{itemize}
-  \item \textbf{Texto.} Apenas correção e organização do texto escrito pelo autor, e tradução do resumo
+\textbf{Texto.} Apenas correção e organização do texto escrito pelo autor, e tradução do resumo
   para o inglês. A ferramenta não acrescentou conteúdo, argumentos nem resultados ao texto.
-  \item \textbf{Código.} Escrita e revisão do código em R dos modelos, dos cenários, do tratamento dos dados
+  
+
+\textbf{Código.} Escrita e revisão do código em R dos modelos, dos cenários, do tratamento dos dados
   e das figuras, e do script que confere os resultados contra as expressões analíticas.
-  \item \textbf{Referências.} Busca de literatura e conferência das referências nas fontes primárias. Nessa
+  
+
+\textbf{Referências.} Busca de literatura e conferência das referências nas fontes primárias. Nessa
   conferência foi encontrada e corrigida uma citação errada da versão anterior do trabalho, que atribuía o
   $R_0$ de 3,4 a outros autores.
-\end{itemize}
 
 Os resultados numéricos vêm da execução do código do repositório, revisado pelo autor, que confere esses
 resultados contra as expressões analíticas sempre que as figuras são regeneradas. As decisões de
