@@ -1,0 +1,460 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[brazil]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% O estilo sbc usa \cite para todas as citações.
+\newcommand{\citeonline}[1]{\cite{#1}}
+
+\sloppy
+
+\title{O que os modelos SIR e SEIR-SEI explicam das ondas\\ de chikungunya em Recife}
+
+\author{Leandro Cesar\inst{1}, Silvana Bocanegra\inst{1}}
+
+\address{Departamento de Estatística e Informática -- Universidade Federal Rural de Pernambuco\\
+  Rua Dom Manuel de Medeiros, s/n -- CEP 52171-900 -- Recife -- PE -- Brasil
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{resumo}
+A chikungunya é uma arbovirose transmitida pelo \textit{Aedes aegypti}. Numa revisão sistemática, 43\% dos
+infectados ainda não tinham se recuperado três meses depois \cite{paixao2018}. Recife teve duas epidemias,
+uma entre 2015 e 2016 e outra em 2021. Com a média
+internacional de \citeonline{haider2020} para o número de reprodução, um modelo SIR prevê que 96\% da
+população se infecte e que o pico venha 38 dias após o primeiro caso, mas o inquérito sorológico de 2018 e
+2019 mediu 36\% de infectados e a primeira onda levou de seis a sete meses até o pico. Um modelo SEIR-SEI,
+com latência no humano e no mosquito e o vetor como população explícita, aproxima o tempo até o pico, mas,
+com parâmetros fixos no tempo e ajustado ao crescimento das notificações, ainda chega a 67,6\% de
+infectados. Comparados em nove pontos com a série de 2015 a 2025 do portal de dados abertos da Prefeitura e com o
+inquérito, o SIR diverge dos dados em seis e o SEIR-SEI em cinco: com parâmetros fixos no tempo, nenhum dos
+dois reproduz ao mesmo tempo o ritmo e o tamanho da primeira onda. As divergências apontam a sazonalidade do
+vetor, a heterogeneidade entre grupos e a fração de notificação como os componentes que faltam. O código e os
+dados agregados estão num repositório aberto e reprodutível.
+\end{resumo}
+
+\begin{abstract}
+Chikungunya is an arboviral disease transmitted by \textit{Aedes aegypti}. In a systematic review, 43\% of
+infected people had not recovered three months later \cite{paixao2018}. Recife had two epidemics, one
+between 2015 and 2016 and another in 2021. Using the international mean reproduction number compiled by
+\cite{haider2020}, an SIR model predicts that 96\% of the population becomes infected and that the peak
+comes 38 days after the first case, but the 2018--2019 serological survey measured 36\% infected and the
+first wave took six to seven months to peak. An SEIR-SEI model, with latency in humans and mosquitoes and
+the vector as an explicit population, brings the time to peak closer, but with time-invariant parameters and
+fitted to the growth of notifications it still reaches 67.6\% infected. Compared at nine points with the
+2015--2025 series from the city's open data portal and with the survey, the SIR model diverges from the data
+at six and the SEIR-SEI at five: with time-invariant parameters, neither reproduces both the pace and the
+size of the first wave. The divergences point to vector seasonality, heterogeneity between groups and the
+reporting fraction as the missing components. The code and aggregated data are in an open, reproducible
+repository.
+\end{abstract}
+
+\section{Introdução}
+\label{sec:apresentacao}
+
+Recife teve duas epidemias de chikungunya entre 2015 e 2021, e as notificações, sozinhas, não dizem quanta
+imunidade a cidade acumulou nem quanto uma campanha contra o mosquito poderia reduzir a próxima onda. Um
+modelo do ciclo de transmissão, com o mosquito explícito, pode responder às duas perguntas.
+
+As notificações do portal de dados abertos da Prefeitura \cite{recife2026} mostram a primeira onda a partir de
+agosto de 2015, com pico na semana de 14 de fevereiro de 2016 e 9.989 casos prováveis em 2015 e 2016, e a
+segunda em 2021, com 16.014. Um inquérito domiciliar de 2018 e 2019 encontrou anticorpos em 35,7\% dos
+moradores de 5 a 65 anos \cite{braga2023}, de modo que cerca de dois terços ainda podiam se infectar.
+
+A doença é causada por um vírus transmitido principalmente pelo mosquito \textit{Aedes aegypti}, e provoca
+febre e dor articular intensa \cite{who2025}. Em parte dos pacientes a dor persiste: numa revisão
+sistemática, 43\% dos infectados não estavam recuperados três meses depois da infecção \cite{paixao2018}. No
+Brasil, o vírus teve sete grandes ondas epidêmicas entre 2016 e 2022, e o Nordeste foi a região mais atingida
+\cite{desouza2023}.
+
+O ponto de partida é um modelo SIR clássico, e a distância dele até os dados é medida na Seção~\ref{sec:preliminares}. Com a média
+internacional de \citeonline{haider2020} para o número de reprodução, o SIR prevê que 96\% da população se
+infecte e põe o pico 38 dias depois do primeiro caso. O inquérito mediu 36\%, e a primeira onda levou de seis
+a sete meses até o pico. O SIR não tem o mosquito nem o período de latência, e supõe que a cidade se mistura
+de forma homogênea.
+
+Este trabalho implementa um modelo SEIR-SEI, com latência no humano e no mosquito e o vetor como população
+explícita, e compara o SIR e o SEIR-SEI com as notificações e com o inquérito. A calibração do modelo e a
+avaliação do controle vetorial ficam como trabalhos futuros (Seção~\ref{sec:objetivos}).
+
+O InfoDengue já estima a
+transmissão a partir das notificações \cite{codeco2018}, e este trabalho complementa essa estimativa: um
+modelo mecanístico hospedeiro e vetor, com período de latência, o mosquito e a imunidade acumulada
+explícitos, aplicado a Recife e confrontado com um inquérito sorológico local. Não identificamos essa combinação
+na revisão realizada. O trabalho mais próximo para a cidade usa aprendizado de máquina, sem representar a
+transmissão \cite{lima2020}.
+
+A Seção~\ref{sec:trabalhos_relacionados} reúne os trabalhos relacionados, a Seção~\ref{sec:metodologia} descreve os
+dados e os modelos, a Seção~\ref{sec:preliminares} compara os modelos com os dados de Recife, a
+Seção~\ref{sec:discussao} discute as limitações e os trabalhos futuros.
+
+\section{Trabalhos Relacionados}
+\label{sec:trabalhos_relacionados}
+
+\subsection{Modelos para doenças transmitidas por mosquitos}
+
+O modelo SIR de \citeonline{kermack1927} mostra que há um limiar de densidade para o surto. Na teoria de Ross e Macdonald, a transmissão é um ciclo entre humanos e
+mosquitos, proporcional à densidade de mosquitos por pessoa e sensível à sobrevivência do mosquito adulto
+\cite{smith2012}. \citeonline{yakob2013} ajustaram um modelo com humanos e mosquitos à epidemia da ilha da
+Reunião, em 2006, e mostraram que o período latente no humano e o período pré-patente no mosquito
+alteram o pico e o tamanho final da epidemia. \citeonline{manore2014} reuniram os parâmetros
+de modelos SEIR-SEI de dengue e chikungunya para os dois vetores. As estimativas do número básico de reprodução, $R_0$, reunidas por
+\citeonline{haider2020} para surtos transmitidos por \textit{Aedes} têm média de 3,4, sem nenhuma do
+Brasil. Depois dessa revisão, \citeonline{moreira2023} estimaram $R_0 = 1{,}56$ para o estado do Rio de
+Janeiro pelo crescimento dos casos no início de 2016, supondo um intervalo de geração com média de 14 dias.
+O artigo não diz se esse intervalo inclui a passagem pelo mosquito, e por isso o valor não é comparado aqui
+com o número de reprodução de humano para humano.
+
+\subsection{A chikungunya no Brasil e em Recife}
+
+A linhagem asiática foi notificada pela primeira vez nas Américas em outubro de 2013, em Saint
+Martin, e se espalhou pela região; a linhagem ECSA entrou no Brasil por Feira de Santana, na Bahia, em
+2014 \cite{faria2016}. Em Paulista, na Região
+Metropolitana do Recife, a chikungunya substituiu a zika entre os pacientes febris de uma unidade de pronto
+atendimento a partir de agosto de 2015 \cite{magalhaes2017}. A fração infectada vai de 11,8\% numa comunidade de Salvador
+\cite{anjos2020} a 57\% nos setores de maior incidência de Feira de Santana \cite{dias2018}. Em Recife foi de
+35,7\% \cite{braga2023}, e a média nas Américas é de 29\% \cite{skalinski2023}. Em
+Recife, o estrato socioeconômico alto teve 22,3\%, contra cerca de 39\% nos demais \cite{braga2023}, e a
+diferença entre estratos sugere que a mistura na cidade não é homogênea. A imunidade parece duradoura: anticorpos
+neutralizantes persistem por pelo menos 19 anos \cite{nitatpattana2014}, quem os tinha não se infectou em
+dois anos de acompanhamento \cite{srikiatkhachorn2016} e eles reagem com genótipos diferentes, porque o
+vírus tem um só sorotipo \cite{auerswald2018}, ao contrário da dengue, que tem quatro \cite{cdc2026}.
+
+Em Recife, \citeonline{lima2020} previu a distribuição espacial dos casos confirmados de dengue,
+chikungunya e zika, somados por bairro e bimestre de 2013 a 2016, com regressão linear, redes neurais e
+máquina de vetores de suporte, a partir do portal da Prefeitura e de dados climáticos do INMET e da
+APAC, sem equações diferenciais, sem o vetor como compartimento e sem sorologia.
+
+\subsection{Monitoramento, controle e o que este trabalho acrescenta}
+
+O InfoDengue estima o número de reprodução efetivo a partir das notificações, corrigindo o atraso
+de notificação \cite{codeco2018}, sem modelar mecanisticamente o ciclo entre humanos e mosquitos. Na dengue, transmitida pelo
+mesmo vetor, a evidência sobre o efeito do controle vetorial na incidência é fraca e pouco padronizada
+\cite{bowman2016}, e a eficácia será explorada em cenários. O precedente de método mais próximo
+é o de \citeonline{kucharski2016}, para o zika na Polinésia Francesa: um modelo com humanos e mosquitos,
+casos semanais com verossimilhança binomial negativa e, numa análise de sensibilidade, a soroprevalência
+como termo adicional da verossimilhança. Com a taxa de ataque restrita pela sorologia, o modelo não
+reproduziu a curva epidêmica de Taiti, e os autores apontam a estrutura populacional não representada como
+possível causa. A contribuição deste trabalho não é o método, e sim sua aplicação a Recife, com a série
+local de notificações e o inquérito sorológico da própria cidade.
+
+\section{Materiais e Métodos}
+\label{sec:metodologia}
+
+O trabalho é computacional. Usa dados secundários e públicos e implementa os modelos em R 4.5.1
+\cite{rcore2025} com o pacote \texttt{deSolve} \cite{soetaert2010}. O código fica num repositório
+aberto, \url{https://github.com/ledrods/epidemiologia-computacional-sir}, com dois notebooks que
+detalham o que esta seção resume, e um script regenera as figuras e tabelas conferindo os resultados contra
+as expressões analíticas.
+
+\subsection{Dados}
+
+O portal da Prefeitura publica um arquivo por ano com as notificações
+de chikungunya de 2015 a 2025 \cite{recife2026}. A série usada é a de casos prováveis, a definição do
+Ministério da Saúde: notificações de residentes em Recife, exceto as descartadas, por semana de início dos
+sintomas, na cidade e em cada distrito sanitário. Os códigos 1 e 2 de classificação final de 2015 e 2016 e
+os códigos de distrito 546 e 547 não constam no dicionário do portal e serão confirmados com a vigilância.
+A série é conferida contra a época: até 26 de outubro de 2021, o portal tem hoje 15.058 casos prováveis,
+contra 14.926 divulgados naquele ano \cite{cbn2021}. A população é a do Censo 2022, com 1.488.920
+habitantes \cite{ibge2022}, também por distrito.
+
+O inquérito de \citeonline{braga2023}, com 2.070 moradores de 5 a 65 anos, mediu
+IgG em 35,7\% (intervalo de confiança de 95\% de 32,6\% a 38,9\%). O
+inquérito estima quantas pessoas já foram infectadas, o que ajuda a separar a transmissão da
+subnotificação.
+
+\paragraph{Aspectos éticos.} A pesquisa é computacional e usa apenas dados secundários: as notificações publicadas no portal de dados
+abertos da Prefeitura do Recife \cite{recife2026}, a população do Censo 2022 e os resultados agregados
+publicados do inquérito sorológico. Não há contato com participantes. Os arquivos do portal são públicos,
+mas trazem campos que permitem identificar pessoas, como endereço e data de nascimento. Esses
+arquivos ficam guardados apenas localmente, fora do repositório, e o trabalho usa e publica somente contagens
+agregadas por semana e por distrito, sem identificação individual. Como o tratamento parte de um banco de
+dados com dados pessoais, a referência é a Resolução CNS 738/2024, que normatiza o uso de bancos
+de dados com finalidade de pesquisa científica envolvendo seres humanos \cite{cns738}. O trabalho não foi
+submetido ao Comitê de Ética em Pesquisa da UFRPE, e o enquadramento deve ser confirmado com ele antes das
+próximas etapas.
+
+\subsection{O SIR de partida}
+
+O SIR, com $N = 1.488.920$, um caso inicial, período infeccioso de 6 dias
+\cite{manore2014} e $R_0 = 3{,}4$ \cite{haider2020}, é a referência de comparação e está no primeiro notebook do repositório, com sua
+conferência analítica, os dez cenários de taxas, o controle vetorial e a extensão com perda de imunidade
+(SIRS).
+
+\subsection{O modelo SEIR-SEI}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.7\textwidth]{fig15_diagrama_seir_sei.png}
+\caption{Estrutura do modelo SEIR-SEI com os parâmetros da Tabela \ref{tab:parametros}.}
+\label{fig:diagrama}
+\end{figure}
+
+A população humana, de tamanho $N_h$ fechado, passa por suscetíveis $S_h$,
+expostos $E_h$ (infectados que ainda não transmitem), infectados $I_h$ e recuperados $R_h$. Os mosquitos,
+$N_v = m N_h$, passam por suscetíveis $S_v$, expostos $E_v$, durante a incubação do vírus, e infectantes
+$I_v$, e nascem e morrem na taxa $\mu_v$. Como em \citeonline{manore2014}, de onde vêm os valores,
+$a$ é o número de vezes que um mosquito picaria um humano por dia se houvesse humanos à vontade, e $b$ e $c$
+são as probabilidades de transmissão do mosquito infectante ao humano suscetível e do humano infectante ao
+mosquito suscetível, dada a picada (Figura \ref{fig:diagrama}).
+
+\begin{align}
+\frac{dS_h}{dt} &= -a b \frac{I_v}{N_h} S_h, &
+\frac{dE_h}{dt} &= a b \frac{I_v}{N_h} S_h - \sigma_h E_h, \nonumber\\
+\frac{dI_h}{dt} &= \sigma_h E_h - \gamma I_h, &
+\frac{dR_h}{dt} &= \gamma I_h, \nonumber\\
+\frac{dS_v}{dt} &= \mu_v N_v - a c \frac{I_h}{N_h} S_v - \mu_v S_v, &
+\frac{dE_v}{dt} &= a c \frac{I_h}{N_h} S_v - (\sigma_v + \mu_v) E_v, \nonumber\\
+\frac{dI_v}{dt} &= \sigma_v E_v - \mu_v I_v. & &
+\label{eq:seirsei}
+\end{align}
+
+\textbf{Os compartimentos escolhidos.} Entra o que altera a transmissão e o que os dados de Recife
+permitem medir: as latências humana e no mosquito, que alongam o intervalo entre uma infecção e a seguinte,
+e o vetor, por onde passa a transmissão e sobre o qual o controle age. As próximas etapas acrescentam a estação, pela
+densidade de mosquitos $m(t)$, e os grupos da cidade (Seção~\ref{sec:objetivos}). Ficam de fora a demografia humana, porque
+cada onda durou menos de um ano, e a perda de imunidade, que a evidência não sustenta. As faixas etárias
+ficam de fora por simplificação. Óbitos e hospitalizações são desfechos calculados a partir das infecções.
+
+\textbf{Parâmetros.} A Tabela \ref{tab:parametros} traz os valores de partida, da compilação de
+\citeonline{manore2014} para o \textit{Aedes aegypti}, com a latência humana de \citeonline{rudolph2014}.
+A incubação no mosquito, 8 dias, é a média estimada por \citeonline{christofferson2014} para a
+linhagem ECSA sem a mutação E1-A226V, associada à epidemia da Reunião, em \textit{Aedes aegypti}. O valor
+corresponde à linhagem ECSA que entrou no Brasil por Feira de Santana \cite{faria2016}, cujos genomas
+sequenciados não têm essa mutação \cite{nunes2015}; \citeonline{manore2014} usam 11 dias.
+
+\begin{table}[!htb]
+\centering
+\caption{Parâmetros de partida do modelo SEIR-SEI.}
+\label{tab:parametros}
+\footnotesize
+\begin{tabular}{L{6.5cm}llL{4.4cm}}
+\toprule
+\textbf{Parâmetro} & \textbf{Valor} & \textbf{Faixa} & \textbf{Fonte} \\
+\midrule
+$a$, picadas por mosquito por dia & 0,5 & 0,33 a 1 & \citeonline{manore2014} \\
+$b$, infecção do mosquito para o humano & 0,24 & 0,001 a 0,35 & \citeonline{manore2014} \\
+$c$, infecção do humano para o mosquito & 0,24 & 0,005 a 0,35 & \citeonline{manore2014} \\
+$1/\sigma_h$, latência humana & 3 dias & 2 a 4 & \citeonline{manore2014, rudolph2014} \\
+$1/\gamma$, período infeccioso humano & 6 dias & 3 a 7 & \citeonline{manore2014} \\
+$1/\sigma_v$, incubação no mosquito & 8 dias & 3,8 a 14,5 & \citeonline{christofferson2014} \\
+$1/\mu_v$, vida média do mosquito & 14 dias & 8 a 42 & \citeonline{manore2014} \\
+$m$, mosquitos por humano & 4,42 & & escolhido para $R_{hh} = 3{,}4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Densidade de mosquitos.} A densidade de mosquitos por pessoa, $m$, não é medida em Recife. Ela foi
+fixada para que o número de reprodução de humano para humano, $R_{hh}$, seja 3,4, a média reunida por
+\citeonline{haider2020}, apenas como valor de partida, a ser estimado na calibração. Fixa-se $m$ porque a densidade
+de mosquitos varia entre cidades e estações \cite{coutinho2025} e porque $R_{hh}$ é proporcional a ele
+\cite{smith2012}.
+
+\textbf{Números de reprodução.} Um humano infectado recebe $a m$ picadas por dia, cada uma infecta o
+mosquito com probabilidade $c$, e isso dura $1/\gamma$ dias: são $R_{vh} = a c m / \gamma$ mosquitos
+infectados. Um mosquito infectado termina a incubação antes de morrer com probabilidade
+$\sigma_v/(\sigma_v + \mu_v)$, porque as duas saídas competem, e depois vive em média $1/\mu_v$ dias
+picando $a$ vezes por dia, cada picada infectando com probabilidade $b$: são
+$R_{hv} = a b \sigma_v / ((\sigma_v + \mu_v)\mu_v)$ humanos. É a lógica de Ross e Macdonald, em que o
+mosquito precisa sobreviver à incubação para transmitir \cite{smith2012}, na forma de
+\citeonline{manore2014}. Uma volta completa tem duas gerações, e o produto $R_{hh} = R_{hv} R_{vh}$ conta
+os humanos infectados por um humano: é ele que corresponde ao $R_0$ do SIR e governa o tamanho final. O
+$R_0$ da matriz de próxima geração, que é o limiar de estabilidade do equilíbrio sem doença
+\cite{vandendriessche2002}, conta uma geração de cada vez, de humano ou de mosquito, e por isso é a média
+geométrica $\sqrt{R_{hh}}$ \cite{manore2014}. Aqui, $R_{vh} = 3{,}18$, $R_{hv} = 1{,}07$, $R_{hh} = 3{,}4$ e
+$\sqrt{R_{hh}} = 1{,}84$.
+
+\textbf{Eficácia crítica.} Com densidade constante, reduzir a densidade de mosquitos pela fração $e$ leva
+$R_{hh}$ a $(1 - e)R_{hh}$, e o surto deixa de crescer quando $e > 1 - 1/R_{hh} = 70{,}6\%$, limiar que
+vale no início do surto, com o controle já em vigor. É a forma do limiar de imunidade de rebanho,
+$1 - 1/R_0$ sob mistura homogênea \cite{randolph2020}, e da densidade crítica de mosquitos de Ross e
+Macdonald \cite{smith2012}. No SEIR-SEI o efeito chega com atraso, porque o controle de criadouros reduz os
+nascimentos e os adultos só diminuem à medida que morrem. Usar $\sqrt{R_{hh}} = 1{,}84$ daria 46\% e
+subestimaria o esforço, porque esse número varia com a raiz de $m$.
+
+\textbf{Conferência do modelo.} O sistema (\ref{eq:seirsei}) já está implementado. No início do surto
+quase todos são suscetíveis, e os compartimentos infectados ($E_h$, $I_h$, $E_v$, $I_v$) seguem um sistema
+linear cujo maior autovalor é a taxa de crescimento dos casos, positiva exatamente quando o número de
+reprodução passa de 1 \cite{diekmann2010}. O código confere a conservação das populações, a taxa de
+crescimento simulada contra esse autovalor e a ausência de surto com $R_{hh} < 1$.
+
+\section{Resultados}
+\label{sec:preliminares}
+
+\textbf{A primeira onda e o número de reprodução.} A primeira onda teve pico na semana de 14 de fevereiro
+de 2016, com 683 casos prováveis, e a de 2021 chegou a 1.319 casos na semana de 30 de maio (Figura
+\ref{fig:ondas}). De 30 de agosto de 2015 a 31 de janeiro de 2016, os casos cresceram à taxa
+$r = 0{,}0208$ por dia (intervalo de confiança de 95\% de 0,0183 a 0,0232), dobrando a cada 33 dias. A
+conversão de $r$ em número de reprodução depende do intervalo de geração, o tempo entre uma infecção e a que
+ela causa \cite{wallinga2007}. No SIR esse intervalo é exponencial com média $1/\gamma$, e
+$r = \gamma(R_0 - 1)$ dá $R_0 = 1{,}12$. No SEIR-SEI as latências e a vida do mosquito alongam a geração, e
+o mesmo $r$, lido pelo maior autovalor do sistema linearizado, exige $R_{hh} = 1{,}71$ (Tabela
+\ref{tab:estimativas}).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.62\textwidth]{fig18_duas_ondas.png}
+\caption{As duas ondas em escala logarítmica, com a fase de crescimento ajustada e os meses mais chuvosos.}
+\label{fig:ondas}
+\end{figure}
+
+\begin{table}[!htb]
+\centering
+\caption{Estimativas do número de reprodução de humano para humano e a taxa de ataque que cada uma implica
+pela relação de tamanho final sob mistura homogênea, exata no SIR.}
+\label{tab:estimativas}
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Origem} & \textbf{$R_{hh}$} & \textbf{Taxa de ataque} \\
+\midrule
+Média internacional \cite{haider2020} & 3,40 & 96\% \\
+Crescimento observado, lido pelo SEIR-SEI & 1,71 & 69\% \\
+Inquérito sorológico \cite{braga2023} & 1,24 & 36\% \\
+Crescimento observado, lido pelo SIR & 1,12 & 21\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{O SEIR-SEI diante do SIR.} Com o mesmo $R_{hh} = 3{,}4$, o crescimento simulado do SEIR-SEI, 0,0534
+por dia, coincide com o autovalor do sistema linearizado, 0,0533, e o pico tem 115.189 infectados, contra
+515.090 no SIR.
+
+\textbf{Os modelos diante dos dados.} Dos nove pontos da Tabela \ref{tab:comparacao}, o SIR diverge dos
+dados em seis e o SEIR-SEI em cinco. Com parâmetros fixos no tempo, nenhum dos dois modelos reproduziu ao
+mesmo tempo o ritmo e o tamanho da primeira onda: ajustado pelo crescimento das notificações, o SEIR-SEI
+chega a 67,6\% de infectados, contra 35,7\% no inquérito. Esse ajuste supõe notificação constante, e se a
+notificação aumentou durante a onda, $r$ superestima a transmissão (Seção~\ref{sec:limitacoes}). Cada divergência motiva uma das trabalhos futuros (Seção~\ref{sec:objetivos}).
+
+\begin{table}[!htb]
+\centering
+\caption{O que os modelos homogêneos dão com $R_{hh} = 3{,}4$, população fechada, sem perda de imunidade e
+sob mistura homogênea, e o que se observou em Recife. A razão por distrito exclui os códigos 546 e 547, não
+identificados.}
+\label{tab:comparacao}
+\footnotesize
+\begin{tabular}{L{4.6cm}L{2.8cm}L{2.8cm}L{3.6cm}}
+\toprule
+\textbf{Ponto} & \textbf{SIR} & \textbf{SEIR-SEI} & \textbf{Recife} \\
+\midrule
+1. Taxa de ataque & 96,2\% & 95,0\% & 35,7\% no inquérito \\
+2. Crescimento da primeira onda & 0,40 por dia & 0,053 por dia & 0,021 por dia \\
+3. Dias até o pico & 38 & 271 & pelo menos 217 \\
+4. Segunda onda & não ocorre, $R$ efetivo de 0,13 & não ocorre, $R$ efetivo de 0,17 & 16.014 casos
+prováveis em 2021 \\
+5. Crescimento da segunda onda sobre o da primeira & 0,49 & 0,59 & 2,2 \\
+6. Razão 2021 sobre a primeira onda por distrito & 1,6 em todos & 1,6 em todos & de 0,72 a 2,57 \\
+7. Notificação & não representa & não representa & 1 caso provável para 53 infecções \\
+8. Óbitos & não representa & não representa & 57 na primeira onda \\
+9. Reinfecção & não ocorre & não ocorre & 2021 não a exige \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Tamanho (pontos 1, 4 e 9).} Pela relação de tamanho final do SIR, $1 - a = e^{-R_0 a}$, que não tem
+solução fechada e é resolvida numericamente \cite{kermack1927}, os 35,7\% do inquérito correspondem a
+$R_0 = -\ln(1 - a)/a = 1{,}24$ sob mistura homogênea. A relação vale também com período de latência
+\cite{maearn2006} e é aproximada no SEIR-SEI (Tabela \ref{tab:estimativas}). Sem nascimentos nem perda de
+imunidade, sob mistura homogênea, o surto do SIR deixaria o $R$ efetivo em 0,13, sem espaço para 2021, mas o
+inquérito indica que cerca de 64\% dos moradores de 5 a 65 anos não tinham sido infectados até 2018 e 2019, margem que
+permitiria uma nova onda sem reinfecção. A soroprevalência entra como restrição na calibração proposta na Seção~\ref{sec:objetivos}.
+
+\textbf{Ritmo (pontos 2 e 3).} Das primeiras semanas com casos contínuos, em julho de 2015, ao pico
+passaram-se 217 dias. O SEIR-SEI aproxima a ordem de grandeza, com 271 dias até o pico contra 38 no SIR e pelo menos 217 observados. Como a leitura do número de reprodução depende
+da estrutura do modelo, a calibração parte do SEIR-SEI.
+
+\textbf{Mudança entre as ondas (ponto 5).} Com parâmetros fixos, a segunda onda seria mais lenta, com 0,49
+do crescimento da primeira no SIR e 0,59 no SEIR-SEI. A de 2021 cresceu 2,2 vezes mais rápido, 0,0458 por
+dia, dobrando a cada 15 dias, e os intervalos de confiança das duas ondas não se sobrepõem. Com no máximo
+64,3\% de suscetíveis, o SEIR-SEI exige para ela, sob mistura homogênea, $R_{hh}$ de pelo menos 4,56. Há duas candidatas. A estação: a primeira onda cresceu de setembro a janeiro, no período seco, e a de
+2021 de março a maio, no início das chuvas; em Recife, abril a julho concentram cerca de 60\% da chuva
+anual, e a primavera, de setembro a dezembro, é a estação mais seca \cite{ferreira2016}. E a
+notificação, que pode ter mudado: a primeira onda coincidiu com a emergência da microcefalia
+\cite{brasil2015} e a segunda com a covid-19. A estação será testada na calibração e no teste fora
+da amostra, e a notificação, pela estimativa de $\rho$ por onda (Seção~\ref{sec:objetivos}).
+
+\textbf{Heterogeneidade (ponto 6).} Além da diferença entre estratos do inquérito (Seção
+\ref{sec:trabalhos_relacionados}), a razão entre as ondas, 1,6 na cidade com todos os casos, variou de 0,72 a 2,57 entre os
+seis distritos identificados (Figura \ref{fig:distritos}). Os códigos 546 e 547 ficam fora até a
+confirmação com a vigilância, porque uma mudança de códigos entre as ondas produziria variação artificial.
+Com a mesma ressalva, Afogados e Tejipió, o distrito com mais casos em 2015 e 2016, teve menos casos em
+2021. É o que o modelo por grupos da Seção~\ref{sec:objetivos} vai testar.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.6\textwidth]{fig19_distritos.png}
+\caption{Razão entre os casos prováveis de 2021 e os da primeira onda em cada distrito sanitário. Os
+códigos 546 e 547 não constam no dicionário do portal e não estão identificados.}
+\label{fig:distritos}
+\end{figure}
+
+\textbf{Notificação e gravidade (pontos 7 e 8).} Os 9.989 casos prováveis da primeira onda são 0,7\% da
+população. Diante da soroprevalência do inquérito, são cerca de 53 infecções por caso provável, supondo que
+toda a soroprevalência medida venha da primeira onda e que a fração infectada seja a mesma fora da faixa de
+5 a 65 anos. \citeonline{braga2023} chegam a cerca de 45, com outra contagem de notificações. Os 57 óbitos
+não mudam a transmissão, e o excesso de 4.235 mortes em Pernambuco em 2016 \cite{brito2017} sugere que a
+contagem oficial está abaixo do real. A fração de notificação será estimada na calibração, e os óbitos são desfecho
+calculado.
+
+\section{Discussão e trabalhos futuros}
+\label{sec:discussao}
+
+\subsection{Limitações}
+\label{sec:limitacoes}
+
+Falta confirmar os códigos antigos de classificação e de distrito, a
+comparação entre distritos não considera a população de cada um, e a população usada é a do Censo 2022,
+posterior às duas ondas. Parte do crescimento das notificações pode refletir a atenção crescente dos
+serviços a uma doença nova, e nesse caso $r$ superestima o crescimento da transmissão.
+
+\subsection{Trabalhos futuros}
+\label{sec:objetivos}
+
+Duas etapas já foram cumpridas: a formulação e a conferência do modelo SEIR-SEI (OE1) e a organização
+da série de casos prováveis por semana e por distrito (OE2), descritas na Seção~\ref{sec:metodologia}.
+As etapas seguintes são:
+\begin{itemize}
+  \item \textbf{OE3.} Calibrar o modelo à primeira onda, estimando o número de reprodução, a
+  fração de notificação e a sazonalidade do vetor, com a soroprevalência medida como restrição. A hipótese é que a queda
+sazonal de $m(t)$ encerre a onda antes de esgotar os suscetíveis, o que reconciliaria ritmo e tamanho sem
+heterogeneidade. Como teste fora da amostra, o modelo
+calibrado na primeira onda vai prever a taxa de crescimento de uma onda que começa na época em que a de
+2021 começou, para comparar com os 0,0458 por dia observados.
+  \item \textbf{OE4.} Estender o modelo para grupos da cidade, por distrito sanitário ou pelos estratos
+  socioeconômicos do inquérito.
+  \item \textbf{OE5.} Avaliar cenários de controle vetorial, variando a eficácia e o momento de início.
+  \item \textbf{OE6.} Divulgar os resultados em repositório aberto, relatório técnico e painel.
+\end{itemize}
+
+\section*{Declaração de uso de inteligência artificial}
+
+O texto deste trabalho foi escrito pelo autor. Como a disciplina exige que todo uso de inteligência
+artificial seja identificado, registra-se aqui o uso do assistente de programação Claude Code, com os
+modelos de linguagem Claude Opus 5.5 e Claude Sonnet 5.5, da empresa Anthropic \cite{anthropic2026}.
+
+\begin{itemize}
+  \item \textbf{Texto.} Apenas correção e organização do texto escrito pelo autor, e tradução do resumo
+  para o inglês. A ferramenta não acrescentou conteúdo, argumentos nem resultados ao texto.
+  \item \textbf{Código.} Escrita e revisão do código em R dos modelos, dos cenários, do tratamento dos dados
+  e das figuras, e do script que confere os resultados contra as expressões analíticas.
+  \item \textbf{Referências.} Busca de literatura e conferência das referências nas fontes primárias. Nessa
+  conferência foi encontrada e corrigida uma citação errada da versão anterior do trabalho, que atribuía o
+  $R_0$ de 3,4 a outros autores.
+\end{itemize}
+
+Os resultados numéricos vêm da execução do código do repositório, revisado pelo autor, que confere esses
+resultados contra as expressões analíticas sempre que as figuras são regeneradas. As decisões de
+modelagem, a escolha dos parâmetros, a interpretação dos resultados e a redação são do autor, responsável
+por todo o conteúdo.
+
+\bibliographystyle{sbc}
+\bibliography{referencias}
+
+\end{document}
