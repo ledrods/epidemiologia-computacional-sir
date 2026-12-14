@@ -155,8 +155,8 @@ paper/                mini paper da entrega do Módulo I, mantido como registro
 ## Artigo
 
 O artigo final está em `artigo/main.tex`, com as referências em `artigo/referencias.bib`. Ele segue o
-template SBC indicado pela disciplina, que fornece `sbc-template.sty` e `sbc.bst`, e usa a figura
-`figures/fig18_duas_ondas.png`. Para compilar fora do Overleaf, copie esses arquivos para `artigo/`.
+template SBC indicado pela disciplina, que fornece `sbc-template.sty` e `sbc.bst`, e usa as figuras
+`figures/fig15_diagrama_seir_sei.png` e `figures/fig18_duas_ondas.png`. Para compilar fora do Overleaf, copie esses arquivos para `artigo/`.
 
 ## Uso de inteligência artificial
 
