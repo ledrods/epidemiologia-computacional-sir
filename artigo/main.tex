@@ -3,6 +3,7 @@
 \usepackage{sbc-template}
 \usepackage{graphicx,url}
 \usepackage[brazil]{babel}
+\usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs,array}
@@ -107,25 +108,15 @@ Reunião, em 2006, e mostraram que o período latente no humano e o período pr�
 alteram o pico e o tamanho final da epidemia. \citeonline{manore2014} reuniram os parâmetros
 de modelos SEIR-SEI de dengue e chikungunya para os dois vetores. As estimativas do número básico de reprodução, $R_0$, reunidas por
 \citeonline{haider2020} para surtos transmitidos por \textit{Aedes} têm média de 3,4, sem nenhuma do
-Brasil. Depois dessa revisão, \citeonline{moreira2023} estimaram $R_0 = 1{,}56$ para o estado do Rio de
-Janeiro pelo crescimento dos casos no início de 2016, supondo um intervalo de geração com média de 14 dias.
-O artigo não diz se esse intervalo inclui a passagem pelo mosquito, e por isso o valor não é comparado aqui
-com o número de reprodução de humano para humano.
+Brasil. 
 
 \subsection{A chikungunya no Brasil e em Recife}
 
-A linhagem asiática foi notificada pela primeira vez nas Américas em outubro de 2013, em Saint
-Martin, e se espalhou pela região; a linhagem ECSA entrou no Brasil por Feira de Santana, na Bahia, em
-2014 \cite{faria2016}. Em Paulista, na Região
-Metropolitana do Recife, a chikungunya substituiu a zika entre os pacientes febris de uma unidade de pronto
-atendimento a partir de agosto de 2015 \cite{magalhaes2017}. A fração infectada vai de 11,8\% numa comunidade de Salvador
-\cite{anjos2020} a 57\% nos setores de maior incidência de Feira de Santana \cite{dias2018}. Em Recife foi de
-35,7\% \cite{braga2023}, e a média nas Américas é de 29\% \cite{skalinski2023}. Em
+Em Recife, a fração infectada foi de 35,7\% \cite{braga2023}, e a média nas Américas é de 29\% \cite{skalinski2023}. Em
 Recife, o estrato socioeconômico alto teve 22,3\%, contra cerca de 39\% nos demais \cite{braga2023}, e a
 diferença entre estratos sugere que a mistura na cidade não é homogênea. A imunidade parece duradoura: anticorpos
 neutralizantes persistem por pelo menos 19 anos \cite{nitatpattana2014}, quem os tinha não se infectou em
-dois anos de acompanhamento \cite{srikiatkhachorn2016} e eles reagem com genótipos diferentes, porque o
-vírus tem um só sorotipo \cite{auerswald2018}, ao contrário da dengue, que tem quatro \cite{cdc2026}.
+dois anos de acompanhamento \cite{srikiatkhachorn2016} e o vírus tem um só sorotipo \cite{auerswald2018}.
 
 Em Recife, \citeonline{lima2020} previu a distribuição espacial dos casos confirmados de dengue,
 chikungunya e zika, somados por bairro e bimestre de 2013 a 2016, com regressão linear, redes neurais e
@@ -181,7 +172,7 @@ de dados com finalidade de pesquisa científica envolvendo seres humanos \cite{c
 submetido ao Comitê de Ética em Pesquisa da UFRPE, e o enquadramento deve ser confirmado com ele antes das
 próximas etapas.
 
-\subsection{O SIR de partida}
+\textbf{O SIR de partida.}
 
 O SIR, com $N = 1.488.920$, um caso inicial, período infeccioso de 6 dias
 \cite{manore2014} e $R_0 = 3{,}4$ \cite{haider2020}, é a referência de comparação e está no primeiro notebook do repositório, com sua
@@ -192,7 +183,7 @@ conferência analítica, os dez cenários de taxas, o controle vetorial e a exte
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=0.7\textwidth]{fig15_diagrama_seir_sei.png}
+\includegraphics[width=0.55\textwidth]{fig15_diagrama_seir_sei.png}
 \caption{Estrutura do modelo SEIR-SEI com os parâmetros da Tabela \ref{tab:parametros}.}
 \label{fig:diagrama}
 \end{figure}
@@ -300,7 +291,7 @@ o mesmo $r$, lido pelo maior autovalor do sistema linearizado, exige $R_{hh} = 1
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=0.62\textwidth]{fig18_duas_ondas.png}
+\includegraphics[width=0.55\textwidth]{fig18_duas_ondas.png}
 \caption{As duas ondas em escala logarítmica, com a fase de crescimento ajustada e os meses mais chuvosos.}
 \label{fig:ondas}
 \end{figure}
@@ -389,7 +380,7 @@ Com a mesma ressalva, Afogados e Tejipió, o distrito com mais casos em 2015 e 2
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=0.6\textwidth]{fig19_distritos.png}
+\includegraphics[width=0.5\textwidth]{fig19_distritos.png}
 \caption{Razão entre os casos prováveis de 2021 e os da primeira onda em cada distrito sanitário. Os
 códigos 546 e 547 não constam no dicionário do portal e não estão identificados.}
 \label{fig:distritos}
