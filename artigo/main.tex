@@ -173,12 +173,6 @@ conferência analítica, os dez cenários de taxas, o controle vetorial e a exte
 
 \subsection{O modelo SEIR-SEI}
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.55\textwidth]{fig15_diagrama_seir_sei.png}
-\caption{Estrutura do modelo SEIR-SEI com os parâmetros da Tabela \ref{tab:parametros}.}
-\label{fig:diagrama}
-\end{figure}
 
 A população humana, de tamanho $N_h$ fechado, passa por suscetíveis $S_h$,
 expostos $E_h$ (infectados que ainda não transmitem), infectados $I_h$ e recuperados $R_h$. Os mosquitos,
@@ -186,7 +180,7 @@ $N_v = m N_h$, passam por suscetíveis $S_v$, expostos $E_v$, durante a incubaç
 $I_v$, e nascem e morrem na taxa $\mu_v$. Como em \citeonline{manore2014}, de onde vêm os valores,
 $a$ é o número de vezes que um mosquito picaria um humano por dia se houvesse humanos à vontade, e $b$ e $c$
 são as probabilidades de transmissão do mosquito infectante ao humano suscetível e do humano infectante ao
-mosquito suscetível, dada a picada (Figura \ref{fig:diagrama}).
+mosquito suscetível, dada a picada.
 
 \begin{align}
 \frac{dS_h}{dt} &= -a b \frac{I_v}{N_h} S_h, &
@@ -386,19 +380,14 @@ serviços a uma doença nova, e nesse caso $r$ superestima o crescimento da tran
 \subsection{Trabalhos futuros}
 \label{sec:objetivos}
 
-Duas etapas já foram cumpridas: a formulação e a conferência do modelo SEIR-SEI (OE1) e a organização
-da série de casos prováveis por semana e por distrito (OE2), descritas na Seção~\ref{sec:metodologia}.
-As etapas seguintes são:
-\begin{itemize}
-  \item \textbf{OE3.} Calibrar o modelo à primeira onda, estimando o número de reprodução, a
-  fração de notificação e a sazonalidade do vetor, com a soroprevalência medida como restrição. A hipótese é que a queda
-sazonal de $m(t)$ encerre a onda antes de esgotar os suscetíveis, o que reconciliaria ritmo e tamanho sem
-heterogeneidade.
-  \item \textbf{OE4.} Estender o modelo para grupos da cidade, por distrito sanitário ou pelos estratos
-  socioeconômicos do inquérito.
-  \item \textbf{OE5.} Avaliar cenários de controle vetorial, variando a eficácia e o momento de início.
-  \item \textbf{OE6.} Divulgar os resultados em repositório aberto, relatório técnico e painel.
-\end{itemize}
+Este trabalho cumpriu a formulação e a conferência do modelo SEIR-SEI e a organização da série de casos
+prováveis por semana e por distrito (Seção~\ref{sec:metodologia}). O próximo passo é calibrar o modelo à
+primeira onda, estimando o número de reprodução, a fração de notificação e a sazonalidade do vetor, com a
+soroprevalência medida como restrição. A hipótese é que a queda sazonal de $m(t)$ encerre a onda antes de
+esgotar os suscetíveis, o que reconciliaria ritmo e tamanho sem heterogeneidade. Depois, o modelo pode ser
+estendido para grupos da cidade, por distrito sanitário ou pelos estratos socioeconômicos do inquérito, e
+usado para avaliar cenários de controle vetorial, variando a eficácia e o momento de início.
+
 
 \section*{Declaração de uso de inteligência artificial}
 
