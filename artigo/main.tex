@@ -124,9 +124,7 @@ APAC, sem equações diferenciais, sem o vetor como compartimento e sem sorologi
 \subsection{Monitoramento, controle e o que este trabalho acrescenta}
 
 O InfoDengue estima o número de reprodução efetivo a partir das notificações, corrigindo o atraso
-de notificação \cite{codeco2018}, sem modelar mecanisticamente o ciclo entre humanos e mosquitos. Na dengue, transmitida pelo
-mesmo vetor, a evidência sobre o efeito do controle vetorial na incidência é fraca e pouco padronizada
-\cite{bowman2016}, e a eficácia será explorada em cenários. O precedente de método mais próximo
+de notificação \cite{codeco2018}, sem modelar mecanisticamente o ciclo entre humanos e mosquitos. O precedente de método mais próximo
 é o de \citeonline{kucharski2016}, para o zika na Polinésia Francesa: um modelo com humanos e mosquitos,
 casos semanais com verossimilhança binomial negativa e, numa análise de sensibilidade, a soroprevalência
 como termo adicional da verossimilhança. Com a taxa de ataque restrita pela sorologia, o modelo não
@@ -159,16 +157,12 @@ IgG em 35,7\% (intervalo de confiança de 95\% de 32,6\% a 38,9\%). O
 inquérito estima quantas pessoas já foram infectadas, o que ajuda a separar a transmissão da
 subnotificação.
 
-\paragraph{Aspectos éticos.} A pesquisa é computacional e usa apenas dados secundários: as notificações publicadas no portal de dados
-abertos da Prefeitura do Recife \cite{recife2026}, a população do Censo 2022 e os resultados agregados
-publicados do inquérito sorológico. Não há contato com participantes. Os arquivos do portal são públicos,
-mas trazem campos que permitem identificar pessoas, como endereço e data de nascimento. Esses
-arquivos ficam guardados apenas localmente, fora do repositório, e o trabalho usa e publica somente contagens
-agregadas por semana e por distrito, sem identificação individual. Como o tratamento parte de um banco de
-dados com dados pessoais, a referência é a Resolução CNS 738/2024, que normatiza o uso de bancos
-de dados com finalidade de pesquisa científica envolvendo seres humanos \cite{cns738}. O trabalho não foi
-submetido ao Comitê de Ética em Pesquisa da UFRPE, e o enquadramento deve ser confirmado com ele antes das
-próximas etapas.
+\paragraph{Aspectos éticos.} O trabalho usa apenas dados secundários e não tem contato com participantes. Os
+arquivos do portal trazem campos que permitem identificar pessoas, como endereço; eles ficam guardados
+apenas localmente, e o trabalho publica somente contagens agregadas por semana e por distrito. O trabalho
+não foi submetido ao Comitê de Ética em Pesquisa da UFRPE, e o enquadramento pela Resolução CNS 738/2024
+\cite{cns738} deve ser confirmado com ele antes das próximas etapas.
+
 
 \textbf{O SIR de partida.}
 
@@ -179,7 +173,7 @@ conferência analítica, os dez cenários de taxas, o controle vetorial e a exte
 
 \subsection{O modelo SEIR-SEI}
 
-\begin{figure}[!htb]
+\begin{figure}[ht]
 \centering
 \includegraphics[width=0.55\textwidth]{fig15_diagrama_seir_sei.png}
 \caption{Estrutura do modelo SEIR-SEI com os parâmetros da Tabela \ref{tab:parametros}.}
@@ -217,7 +211,7 @@ ficam de fora por simplificação. Óbitos e hospitalizações são desfechos ca
 A incubação no mosquito, 8 dias, é a média estimada por \citeonline{christofferson2014} para a
 linhagem ECSA sem a mutação E1-A226V, a que circula no Brasil; \citeonline{manore2014} usam 11 dias.
 
-\begin{table}[!htb]
+\begin{table}[ht]
 \centering
 \caption{Parâmetros de partida do modelo SEIR-SEI.}
 \label{tab:parametros}
@@ -283,14 +277,14 @@ $r = \gamma(R_0 - 1)$ dá $R_0 = 1{,}12$. No SEIR-SEI as latências e a vida do 
 o mesmo $r$, lido pelo maior autovalor do sistema linearizado, exige $R_{hh} = 1{,}71$ (Tabela
 \ref{tab:estimativas}).
 
-\begin{figure}[!htb]
+\begin{figure}[ht]
 \centering
 \includegraphics[width=0.55\textwidth]{fig18_duas_ondas.png}
 \caption{As duas ondas em escala logarítmica, com a fase de crescimento ajustada e os meses mais chuvosos.}
 \label{fig:ondas}
 \end{figure}
 
-\begin{table}[!htb]
+\begin{table}[ht]
 \centering
 \caption{Estimativas do número de reprodução de humano para humano e a taxa de ataque que cada uma implica
 pela relação de tamanho final sob mistura homogênea, exata no SIR.}
@@ -318,7 +312,7 @@ mesmo tempo o ritmo e o tamanho da primeira onda: ajustado pelo crescimento das 
 chega a 67,6\% de infectados, contra 35,7\% no inquérito. Esse ajuste supõe notificação constante, e se a
 notificação aumentou durante a onda, $r$ superestima a transmissão (Seção~\ref{sec:limitacoes}). Cada divergência motiva uma das trabalhos futuros (Seção~\ref{sec:objetivos}).
 
-\begin{table}[!htb]
+\begin{table}[ht]
 \centering
 \caption{O que os modelos homogêneos dão com $R_{hh} = 3{,}4$, população fechada, sem perda de imunidade e
 sob mistura homogênea, e o que se observou em Recife. A razão por distrito exclui os códigos 546 e 547, não
@@ -345,8 +339,7 @@ prováveis em 2021 \\
 
 \textbf{Tamanho (pontos 1, 4 e 9).} Pela relação de tamanho final do SIR, $1 - a = e^{-R_0 a}$, que não tem
 solução fechada e é resolvida numericamente \cite{kermack1927}, os 35,7\% do inquérito correspondem a
-$R_0 = -\ln(1 - a)/a = 1{,}24$ sob mistura homogênea. A relação vale também com período de latência
-\cite{maearn2006} e é aproximada no SEIR-SEI (Tabela \ref{tab:estimativas}). Sem nascimentos nem perda de
+$R_0 = -\ln(1 - a)/a = 1{,}24$ sob mistura homogênea. A relação é aproximada no SEIR-SEI (Tabela \ref{tab:estimativas}). Sem nascimentos nem perda de
 imunidade, sob mistura homogênea, o surto do SIR deixaria o $R$ efetivo em 0,13, sem espaço para 2021, mas o
 inquérito indica que cerca de 64\% dos moradores de 5 a 65 anos não tinham sido infectados até 2018 e 2019, margem que
 permitiria uma nova onda sem reinfecção. A soroprevalência entra como restrição na calibração proposta na Seção~\ref{sec:objetivos}.
@@ -376,9 +369,7 @@ Com a mesma ressalva, Afogados e Tejipió, o distrito com mais casos em 2015 e 2
 \textbf{Notificação e gravidade (pontos 7 e 8).} Os 9.989 casos prováveis da primeira onda são 0,7\% da
 população. Diante da soroprevalência do inquérito, são cerca de 53 infecções por caso provável, supondo que
 toda a soroprevalência medida venha da primeira onda e que a fração infectada seja a mesma fora da faixa de
-5 a 65 anos. \citeonline{braga2023} chegam a cerca de 45, com outra contagem de notificações. Os 57 óbitos
-não mudam a transmissão, e o excesso de 4.235 mortes em Pernambuco em 2016 \cite{brito2017} sugere que a
-contagem oficial está abaixo do real. A fração de notificação será estimada na calibração, e os óbitos são desfecho
+5 a 65 anos. \citeonline{braga2023} chegam a cerca de 45, com outra contagem de notificações. Os 57 óbitos não mudam a transmissão. A fração de notificação será estimada na calibração, e os óbitos são desfecho
 calculado.
 
 \section{Discussão e trabalhos futuros}
