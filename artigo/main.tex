@@ -185,6 +185,16 @@ mosquito suscetível, dada a picada (Figura \ref{fig:diagrama}).
 \end{figure}
 
 
+\begin{align}
+\frac{dS_h}{dt} &= -a b \frac{I_v}{N_h} S_h, &
+\frac{dE_h}{dt} &= a b \frac{I_v}{N_h} S_h - \sigma_h E_h, \nonumber\\
+\frac{dI_h}{dt} &= \sigma_h E_h - \gamma I_h, &
+\frac{dR_h}{dt} &= \gamma I_h, \nonumber\\
+\frac{dS_v}{dt} &= \mu_v N_v - a c \frac{I_h}{N_h} S_v - \mu_v S_v, &
+\frac{dE_v}{dt} &= a c \frac{I_h}{N_h} S_v - (\sigma_v + \mu_v) E_v, \nonumber\\
+\frac{dI_v}{dt} &= \sigma_v E_v - \mu_v I_v. & &
+\label{eq:seirsei}
+\end{align}
 \textbf{Os compartimentos escolhidos.} Entra o que altera a transmissão e o que os dados de Recife
 permitem medir: as latências humana e no mosquito, que alongam o intervalo entre uma infecção e a seguinte,
 e o vetor, por onde passa a transmissão e sobre o qual o controle age. As próximas etapas acrescentam a estação, pela
@@ -242,7 +252,7 @@ vale no início do surto, com o controle já em vigor.  No SEIR-SEI o efeito che
 nascimentos e os adultos só diminuem à medida que morrem. Usar $\sqrt{R_{hh}} = 1{,}84$ daria 46\% e
 subestimaria o esforço, porque esse número varia com a raiz de $m$.
 
-\textbf{Conferência do modelo.} O modelo já está implementado. No início do surto
+\textbf{Conferência do modelo.} O sistema (\ref{eq:seirsei}) já está implementado. No início do surto
 quase todos são suscetíveis, e os compartimentos infectados ($E_h$, $I_h$, $E_v$, $I_v$) seguem um sistema
 linear cujo maior autovalor é a taxa de crescimento dos casos, positiva exatamente quando o número de
 reprodução passa de 1 \cite{diekmann2010}. O código confere a conservação das populações, a taxa de
