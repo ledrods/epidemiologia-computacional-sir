@@ -217,6 +217,26 @@ async function icon(name, color) {
   });
   s.addNotes("Esse é o modelo SEIR-SEI. Em cima estão os humanos: suscetíveis, expostos, que já foram infectados mas ainda não transmitem, infectados e recuperados. Embaixo estão os mosquitos: suscetíveis, expostos durante a incubação do vírus, e infectantes. As setas tracejadas mostram de onde vem cada infecção: o humano se infecta pela picada de um mosquito infectante, e o mosquito se infecta ao picar um humano infectado. Os parâmetros vêm da literatura: 3 dias de latência no humano, 6 dias transmitindo, 8 dias de incubação no mosquito, que vive em média 14 dias. A densidade de mosquitos foi escolhida para dar o mesmo R de 3,4 do SIR. O número que importa é o R de humano para humano: um humano infecta 3,18 mosquitos, cada mosquito infecta 1,07 humanos, e o produto, 3,4, é o que se compara com o R0 do SIR.");
 
+  // ================= 6b. Simulação =================
+  s = pres.addSlide({ masterName: L("Metodologia"), sectionTitle: "Metodologia" });
+  head(s, "SIMULAÇÃO", "O mosquito atrasa o pico, mas a onda continua grande");
+  box(s, 0.5, 1.65, 6.3, 3.35, "Moldura da animação");
+  s.addImage({ path: "simulacao_sir_seirsei.gif", x: 0.65, y: 1.75, w: 6.0, h: 6.0 * 630 / 1200, altText: "Animação dia a dia dos modelos SIR e SEIR-SEI: o pico do SIR vem no dia 38 e o do SEIR-SEI no dia 271, perto do pico observado em Recife no dia 217; os dois terminam com cerca de 95% da cidade infectada, contra 35,7% medidos no inquérito", objectName: "Animação SIR e SEIR-SEI" });
+  box(s, 7.0, 1.65, 2.5, 3.35, "Números da simulação");
+  s.addText("Dia do pico", { x: 7.2, y: 1.8, w: 2.1, h: 0.3, fontFace: "Cambria", bold: true, fontSize: 13, color: C.text2, margin: 0, isTextBox: true, objectName: "Pico título" });
+  const picos = [["SIR", "38", C.accent3], ["SEIR-SEI", "271", C.accent1], ["Recife", "≥ 217", C.text2]];
+  picos.forEach(([k, v, cor], i) => {
+    s.addText(k, { x: 7.2, y: 2.2 + i * 0.36, w: 1.1, h: 0.3, fontSize: 11, bold: true, color: cor, valign: "middle", margin: 0, isTextBox: true, objectName: "Pico " + k });
+    s.addText(v, { x: 8.3, y: 2.2 + i * 0.36, w: 1.0, h: 0.3, fontSize: 15, bold: true, color: cor, align: "right", valign: "middle", margin: 0, isTextBox: true, objectName: "Pico valor " + k });
+  });
+  s.addText("Infectados no fim", { x: 7.2, y: 3.4, w: 2.1, h: 0.3, fontFace: "Cambria", bold: true, fontSize: 13, color: C.text2, margin: 0, isTextBox: true, objectName: "Tamanho título" });
+  const tamanhos = [["SIR", "96%", C.accent3], ["SEIR-SEI", "95%", C.accent1], ["Inquérito", "35,7%", C.text2]];
+  tamanhos.forEach(([k, v, cor], i) => {
+    s.addText(k, { x: 7.2, y: 3.8 + i * 0.36, w: 1.1, h: 0.3, fontSize: 11, bold: true, color: cor, valign: "middle", margin: 0, isTextBox: true, objectName: "Tamanho " + k });
+    s.addText(v, { x: 8.3, y: 3.8 + i * 0.36, w: 1.0, h: 0.3, fontSize: 15, bold: true, color: cor, align: "right", valign: "middle", margin: 0, isTextBox: true, objectName: "Tamanho valor " + k });
+  });
+  s.addNotes("Antes do código, vale ver os dois modelos rodando lado a lado, dia a dia, com os mesmos parâmetros. Vermelho é o SIR, azul é o SEIR-SEI, e os pontos são os casos prováveis de Recife na primeira onda. Em cima, cada curva foi dividida pelo próprio pico, para comparar só o tempo. O SIR explode e chega ao pico no dia 38. O SEIR-SEI demora: o vírus precisa passar pelo mosquito, e o pico vem no dia 271, perto dos 217 dias que Recife levou. Embaixo está quanto da cidade já se infectou. Aqui os dois concordam entre si e discordam dos dados: ambos passam de 95%, enquanto o inquérito mediu 35,7%. O mosquito corrigiu o tempo, mas não o tamanho. Guardem essa diferença, porque ela é o resultado central do trabalho.");
+
   // ================= 7. Implementação =================
   s = pres.addSlide({ masterName: L("Metodologia"), sectionTitle: "Metodologia" });
   head(s, "IMPLEMENTAÇÃO", "Como o sistema foi construído e conferido");

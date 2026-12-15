@@ -15,6 +15,7 @@ implementado em R com `deSolve`, seguindo a estrutura dos cadernos do curso.
 | 21/10/2026 | Proposta de projeto | Dados do portal da Prefeitura, crescimento observado, modelo SEIR-SEI e comparação com a onda de 2021 | `proposta/`, `notebooks/02_dados_e_modelo_vetorial.ipynb` |
 | 10/11 a 12/11/2026 | Revisão da proposta | Revisão de estilo, grau de certeza das afirmações e conferência das referências | `proposta/` |
 | 14/12/2026 | Artigo final | Proposta reorganizada em artigo no template SBC, com no máximo 10 páginas | `artigo/` |
+| 17/12/2026 | Workshop | Apresentação de 15 minutos, com uma animação dia a dia do SIR e do SEIR-SEI | `apresentacao/` |
 
 ### Introdução
 
@@ -131,6 +132,7 @@ figures/              figuras geradas
 results/              tabelas geradas em CSV
 proposta/             proposta de projeto no template BSI, em LaTeX, como registro
 artigo/               artigo final no template SBC (entrega de 14/12/2026)
+apresentacao/         slides do workshop de 17/12/2026 e o script que gera a animação
 prompts/              prompts de IA usados a partir de 10/12/2026
 paper/                mini paper da entrega do Módulo I, mantido como registro
 ```
