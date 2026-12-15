@@ -221,7 +221,19 @@ async function icon(name, color) {
   s = pres.addSlide({ masterName: L("Metodologia"), sectionTitle: "Metodologia" });
   head(s, "SIMULAÇÃO", "O mosquito atrasa o pico, mas a onda continua grande");
   box(s, 0.5, 1.65, 6.3, 3.35, "Moldura da animação");
-  s.addImage({ path: "simulacao_sir_seirsei.gif", x: 0.65, y: 1.75, w: 6.0, h: 6.0 * 630 / 1200, altText: "Animação dia a dia dos modelos SIR e SEIR-SEI: o pico do SIR vem no dia 38 e o do SEIR-SEI no dia 271, perto do pico observado em Recife no dia 217; os dois terminam com cerca de 95% da cidade infectada, contra 35,7% medidos no inquérito", objectName: "Animação SIR e SEIR-SEI" });
+  // GIF só com o que anima; o texto fixo fica em caixas de texto editáveis.
+  // Posições tiradas dos eixos em apresentacao/simulacao_gif.py (figura 1200x560).
+  const gx = 0.65, gy = 2.0, gw = 6.0, gh = 6.0 * 560 / 1200;
+  s.addImage({ path: "simulacao_sir_seirsei.gif", x: gx, y: gy, w: gw, h: gh, altText: "Animação dia a dia dos modelos SIR e SEIR-SEI: o pico do SIR vem no dia 38 e o do SEIR-SEI no dia 271, perto do pico observado em Recife no dia 217; os dois terminam com cerca de 95% da cidade infectada, contra 35,7% medidos no inquérito", objectName: "Animação SIR e SEIR-SEI" });
+  const legenda = [["SIR", C.accent3, 0.4], ["SEIR-SEI", C.accent1, 0.8], ["● casos prováveis em Recife", C.text1, 2.3]];
+  let lx = gx + 0.075 * gw;
+  legenda.forEach(([t, cor, w]) => {
+    s.addText(t, { x: lx, y: 1.75, w, h: 0.22, fontSize: 11, bold: t !== legenda[2][0], color: cor, valign: "middle", margin: 0, isTextBox: true, objectName: "Legenda " + t.replace("● ", "") });
+    lx += w;
+  });
+  s.addText("Quando vem o pico (cada curva dividida pelo próprio pico)", { x: gx + 0.075 * gw, y: gy + 0.02, w: 4.2, h: 0.22, fontSize: 10.5, bold: true, color: C.text1, valign: "middle", margin: 0, isTextBox: true, objectName: "Título painel pico" });
+  s.addText("Quanto da cidade já se infectou", { x: gx + 0.075 * gw, y: gy + 1.34, w: 4.2, h: 0.22, fontSize: 10.5, bold: true, color: C.text1, valign: "middle", margin: 0, isTextBox: true, objectName: "Título painel acumulado" });
+  s.addText("dias desde o início da primeira onda (julho de 2015)", { x: gx + 0.075 * gw, y: gy + gh - 0.02, w: 0.755 * gw, h: 0.2, fontSize: 9, align: "center", color: "6B7280", valign: "middle", margin: 0, isTextBox: true, objectName: "Rótulo eixo x" });
   box(s, 7.0, 1.65, 2.5, 3.35, "Números da simulação");
   s.addText("Dia do pico", { x: 7.2, y: 1.8, w: 2.1, h: 0.3, fontFace: "Cambria", bold: true, fontSize: 13, color: C.text2, margin: 0, isTextBox: true, objectName: "Pico título" });
   const picos = [["SIR", "38", C.accent3], ["SEIR-SEI", "271", C.accent1], ["Recife", "≥ 217", C.text2]];

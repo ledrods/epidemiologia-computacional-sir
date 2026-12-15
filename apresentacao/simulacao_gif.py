@@ -58,9 +58,12 @@ obs["norm"] = obs.provaveis / obs.provaveis.max()
 pico = {"SIR": 38, "SEI": int(t[i_sei.argmax()]), "OBS": 217}
 
 def quadro(dia):
-    fig, (a1, a2) = plt.subplots(2, 1, figsize=(12, 6.2), dpi=100, sharex=True,
-                                 gridspec_kw={"height_ratios": [1.15, 1], "hspace": 0.32})
-    fig.subplots_adjust(left=0.075, right=0.83, top=0.86, bottom=0.1)
+    # Só o que muda com o tempo fica no GIF. Títulos, legenda e rótulo do eixo x
+    # são caixas de texto do slide (apresentacao/build.js), para poderem ser editados.
+    fig = plt.figure(figsize=(12, 5.6), dpi=100)
+    a1 = fig.add_axes([0.075, 0.55, 0.755, 0.35])
+    a2 = fig.add_axes([0.075, 0.10, 0.755, 0.33], sharex=a1)
+    a1.tick_params(labelbottom=False)
     k = int(dia)
     for a in (a1, a2):
         a.set_xlim(0, T)
@@ -75,7 +78,6 @@ def quadro(dia):
     a1.set_ylim(0, 1.12)
     a1.set_yticks([0, 0.5, 1])
     a1.set_yticklabels(["0", "50%", "pico"])
-    a1.set_title("Quando vem o pico (cada curva dividida pelo próprio pico)", loc="left", fontsize=15, color=INK, fontweight="bold")
     a1.plot(t[:k + 1], i_sir[:k + 1] / i_sir.max(), color=RED, lw=3)
     a1.plot(t[:k + 1], i_sei[:k + 1] / i_sei.max(), color=BLUE, lw=3)
     o = obs[obs.dia <= dia]
@@ -92,7 +94,6 @@ def quadro(dia):
     a2.set_ylim(0, 1.05)
     a2.set_yticks([0, 0.25, 0.5, 0.75, 1])
     a2.set_yticklabels(["0%", "25%", "50%", "75%", "100%"])
-    a2.set_title("Quanto da cidade já se infectou", loc="left", fontsize=15, color=INK, fontweight="bold")
     a2.axhline(0.357, color=GOLD, lw=2, ls="--")
     a2.text(T + 4, 0.357, "Inquérito\n35,7%", color=GOLD, fontsize=14, fontweight="bold", va="center", clip_on=False)
     a2.plot(t[:k + 1], c_sir[:k + 1], color=RED, lw=3)
@@ -110,13 +111,9 @@ def quadro(dia):
         y_sir = y_sei + 0.1 if y_sir >= y_sei - 0.02 else y_sir
     a2.text(T + 4, y_sir, f"SIR {100 * c_sir[k]:.0f}%", color=RED, fontsize=14, fontweight="bold", va="center", clip_on=False)
     a2.text(T + 4, y_sei, f"SEIR-SEI {100 * c_sei[k]:.0f}%", color=BLUE, fontsize=14, fontweight="bold", va="center", clip_on=False)
-    a2.set_xlabel("dias desde o início da primeira onda (julho de 2015)", color=GRAY, fontsize=13)
 
     # Legenda e contador
-    fig.text(0.075, 0.93, "SIR", color=RED, fontsize=16, fontweight="bold")
-    fig.text(0.115, 0.93, "SEIR-SEI", color=BLUE, fontsize=16, fontweight="bold")
-    fig.text(0.205, 0.93, "● casos prováveis em Recife", color=INK, fontsize=15)
-    fig.text(0.97, 0.925, f"Dia {int(dia)}", color=NAVY, fontsize=30, fontweight="bold", ha="right")
+    fig.text(0.985, 0.97, f"Dia {int(dia)}", color=NAVY, fontsize=30, fontweight="bold", ha="right", va="top")
     buf = io.BytesIO()
     fig.savefig(buf, format="png", facecolor="white")
     plt.close(fig)
