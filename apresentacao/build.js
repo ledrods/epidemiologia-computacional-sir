@@ -119,9 +119,9 @@ async function icon(name, color) {
   s.addText("O que os modelos SIR e SEIR-SEI explicam das ondas de chikungunya em Recife", { x: 1.0, y: 2.1, w: 8, h: 1.05, align: "center", fontFace: "Cambria", bold: true, fontSize: 26, color: C.accent1, valign: "middle", margin: 0, isTextBox: true, objectName: "Título" });
   s.addText("do modelo clássico ao modelo com o mosquito explícito", { x: 1.0, y: 3.18, w: 8, h: 0.35, align: "center", italic: true, fontSize: 14, color: C.text1, margin: 0, isTextBox: true, objectName: "Subtítulo" });
   s.addText("Leandro Cesar", { x: 1.0, y: 3.75, w: 8, h: 0.32, align: "center", bold: true, fontSize: 14, color: C.text2, margin: 0, isTextBox: true, objectName: "Autor" });
-  s.addText("Orientadora: Profa. Silvana Bocanegra", { x: 1.0, y: 4.07, w: 8, h: 0.28, align: "center", fontSize: 11.5, color: C.text1, margin: 0, isTextBox: true, objectName: "Orientadora" });
+  s.addText("Profa: Silvana Bocanegra", { x: 1.0, y: 4.07, w: 8, h: 0.28, align: "center", fontSize: 11.5, color: C.text1, margin: 0, isTextBox: true, objectName: "Orientadora" });
   s.addText("Recife, dezembro de 2026", { x: 1.0, y: 4.75, w: 8, h: 0.25, align: "center", fontSize: 10, color: C.text1, margin: 0, isTextBox: true, objectName: "Data" });
-  s.addNotes("Bom dia, pessoal. Eu sou o Leandro e vou mostrar o trabalho de Epidemiologia Computacional, com a professora Silvana.\nA ideia é simples: pegar os modelos clássicos de epidemia e ver o que eles conseguem explicar da chikungunya em Recife. E, principalmente, onde eles erram.\nVou contar o que a gente fez, como fez e o que encontrou.");
+  s.addNotes("Bom dia, pessoal. Eu sou o Leandro e vou mostrar o trabalho que fiz para a disciplina de Epidemiologia Computacional.\nA ideia é simples: pegar os modelos clássicos de epidemia e ver o que eles conseguem explicar da chikungunya em Recife. E, principalmente, onde eles erram.\nVou contar aqui o que eu fiz, como fiz e o que encontrei.");
 
   // ================= 2. Motivação =================
   pres.addSection({ title: "Introdução" });
@@ -140,7 +140,7 @@ async function icon(name, color) {
     s.addText(d, { x: x + 0.15, y: 3.75, w: 1.6, h: 0.55, fontSize: 10.5, italic: true, color: C.accent1, valign: "top", margin: 0, isTextBox: true, objectName: "Número " + (i + 1) + " detalhe" });
   });
   panel(s, { x: 6.85, y: 1.65, w: 2.65, h: 3.25, label: "A DOENÇA", title: "Febre e dor nas articulações", body: "Vírus transmitido pelo Aedes aegypti. Em uma revisão, 43% dos infectados não estavam recuperados três meses depois.", highlight: "Em 2018, cerca de dois terços da cidade ainda podiam se infectar.", name: "Painel doença" });
-  s.addNotes("Recife teve duas epidemias de chikungunya. A primeira em 2015 e 2016, com quase 10 mil casos. A segunda em 2021, com 16 mil.\nÉ uma doença do Aedes aegypti, o mesmo mosquito da dengue. Dá febre e uma dor forte nas articulações, que em algumas pessoas dura meses.\nTem um dado que guia o trabalho todo: uma pesquisa feita depois da primeira onda achou anticorpos em só 35,7% dos moradores. Então dois terços da cidade ainda podiam pegar a doença.");
+  s.addNotes("Recife teve duas epidemias de chikungunya. A primeira foi em 2015 e 2016, com quase 10 mil casos, e a segunda foi em 2021, com 16 mil.\nA chikungunya é uma doença transmitida pelo Aedes aegypti, que é o mesmo mosquito da dengue. Ela causa febre e dor nas articulações, e em algumas pessoas essa dor chega a durar meses.\nDepois da primeira onda, uma pesquisa testou o sangue dos moradores e achou anticorpos em só 35,7% deles. Então dá para dizer que basicamente dois terços da cidade não tinham pegado a doença.\nE é com esse número que eu vou testar os modelos.");
 
   // ================= 3. O problema =================
   s = pres.addSlide({ masterName: L("Introdução"), sectionTitle: "Introdução" });
@@ -163,7 +163,7 @@ async function icon(name, color) {
   s.addText("vs", { x: 4.73, y: 2.53, w: 0.55, h: 0.55, align: "center", valign: "middle", bold: true, fontSize: 12, color: C.background1, margin: 0, isTextBox: true, objectName: "Versus" });
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.5, y: 4.25, w: 9.0, h: 0.75, rectRadius: 0.08, fill: { color: C.text2 }, line: { color: C.text2 }, objectName: "Pergunta fundo" });
   s.addText([{ text: "PERGUNTA   ", options: { bold: true, color: C.accent2, fontSize: 10, charSpacing: 1 } }, { text: "O que um modelo compartimental consegue explicar dessas ondas, e onde ele falha?", options: { color: C.background1, fontSize: 14, fontFace: "Cambria", bold: true } }], { x: 0.75, y: 4.25, w: 8.5, h: 0.75, valign: "middle", margin: 0, isTextBox: true, objectName: "Pergunta" });
-  s.addNotes("O primeiro teste foi com o SIR, usando o R0 de 3,4 que a literatura indica.\nO SIR diz que 96% da cidade pegaria chikungunya, e que o pico viria em pouco mais de um mês.\nSó que em Recife foi bem diferente: uns 36% de infectados, e seis ou sete meses até o pico.\nO SIR não tem mosquito, nem o tempo que a pessoa leva para começar a transmitir. Daí veio a pergunta: se a gente colocar isso, melhora?");
+  s.addNotes("Comecei pelo modelo SIR, com o R0 de 3,4, que é o que a literatura usa.\nPor ele, 96% da cidade pegaria chikungunya, e o pico viria em pouco mais de um mês.\nEm Recife foi bem diferente: uns 36% se infectaram, e o pico levou seis ou sete meses para chegar.\nSó que o SIR não tem o mosquito, nem o tempo que a pessoa leva para começar a transmitir. Então a pergunta foi: se eu colocar isso no modelo, ele melhora?");
 
   // ================= 4. Referencial =================
   pres.addSection({ title: "Referencial" });
@@ -180,7 +180,7 @@ async function icon(name, color) {
     await card(s, { x: 0.5 + (i % 2) * 3.1, y: 1.65 + Math.floor(i / 2) * 1.67, w: 2.95, h: 1.52, icon: ico, title: t, body: b, name: "Referência " + (i + 1) });
   }
   panel(s, { x: 6.85, y: 1.65, w: 2.65, h: 3.19, label: "CONTRIBUIÇÃO", title: "Mosquito explícito em Recife", body: "O InfoDengue estima a transmissão pelas notificações. Para Recife, o trabalho mais próximo usa aprendizado de máquina.", highlight: "Aqui: modelo com o mosquito, confrontado com um inquérito local.", name: "Painel contribuição" });
-  s.addNotes("Essa ideia não é nova. Desde Ross e Macdonald se sabe que o mosquito só transmite se viver o bastante para o vírus se desenvolver dentro dele.\nOutros trabalhos mostraram que esses atrasos mudam o pico e o tamanho da epidemia.\nPara Recife, o que existia usava aprendizado de máquina, sem modelar a transmissão.\nO que a gente faz é juntar as duas coisas: um modelo com mosquito, aplicado a Recife e comparado com a pesquisa de anticorpos da própria cidade.");
+  s.addNotes("Colocar o mosquito no modelo não foi uma ideia minha. Isso já tinha sido proposto lá atrás, por Ross e Macdonald, que mostraram que o mosquito só transmite se viver o bastante para o vírus se desenvolver dentro dele.\nOutros trabalhos também mostraram que esse atraso muda o pico e o tamanho da epidemia.\nPara Recife, o que eu encontrei usava aprendizado de máquina, sem modelar a transmissão.\nO que eu fiz foi juntar as duas coisas: um modelo com mosquito, aplicado a Recife e comparado com a pesquisa de anticorpos da própria cidade.");
 
   // ================= 5. Dados =================
   pres.addSection({ title: "Metodologia" });
@@ -200,7 +200,7 @@ async function icon(name, color) {
   }
   await card(s, { x: 0.5, y: 3.75, w: 4.4, h: 1.25, icon: "FaUsers", title: "População", body: "Censo 2022: 1.488.920 habitantes, também por distrito.", name: "Censo" });
   await card(s, { x: 5.1, y: 3.75, w: 4.4, h: 1.25, icon: "FaSyringe", title: "Inquérito sorológico", body: "2.070 moradores de 5 a 65 anos; IgG em 35,7% (IC 95%: 32,6% a 38,9%).", name: "Inquérito" });
-  s.addNotes("Os dados são abertos, do portal da Prefeitura. Tem um arquivo por ano, de 2015 a 2025.\nA gente usou os casos prováveis, que é o critério do Ministério da Saúde, contados por semana.\nPara saber se o tratamento estava certo, comparei com o que a Prefeitura divulgou na época, e a diferença ficou abaixo de 1%.\nUm cuidado: os arquivos originais têm o endereço dos pacientes. Por isso eles ficam só no meu computador, e no repositório vão só as contagens.");
+  s.addNotes("Os dados eu peguei do portal de dados abertos da Prefeitura, que tem um arquivo por ano. Usei os arquivos de 2015 a 2025.\nEsses arquivos trazem todas as notificações, inclusive as que depois foram descartadas. Então eu contei só os casos prováveis, que é o jeito que o Ministério da Saúde conta: as notificações de quem mora em Recife, tirando as descartadas. E somei por semana.\nPara conferir se a contagem estava certa, comparei com o que a Prefeitura divulgou em 2021, e a diferença ficou abaixo de 1%.");
 
   // ================= 6. Modelo =================
   s = pres.addSlide({ masterName: L("Metodologia"), sectionTitle: "Metodologia" });
@@ -215,7 +215,7 @@ async function icon(name, color) {
     s.addText(k, { x: 7.2, y: 2.25 + i * 0.52, w: 2.1, h: 0.25, fontSize: 10.5, color: C.text1, margin: 0, isTextBox: true, objectName: "Parâmetro " + (i + 1) });
     s.addText(v, { x: 7.2, y: 2.48 + i * 0.52, w: 2.1, h: 0.25, fontSize: 13, bold: true, color: C.accent1, margin: 0, isTextBox: true, objectName: "Valor " + (i + 1) });
   });
-  s.addNotes("Esse é o modelo com mosquito, o SEIR-SEI.\nEm cima ficam as pessoas: quem pode pegar, quem pegou mas ainda não transmite, quem está transmitindo e quem já se recuperou.\nEmbaixo ficam os mosquitos, com a mesma lógica.\nAs setas cruzadas são as picadas: o mosquito infectado passa o vírus para a pessoa, e a pessoa infectada passa para o mosquito.\nOs tempos vêm da literatura. E a quantidade de mosquitos foi ajustada para dar o mesmo R0 de 3,4, para a comparação com o SIR ser justa.");
+  s.addNotes("Esse é o modelo com mosquito, o SEIR-SEI.\nEm cima estão as pessoas: quem pode pegar, quem pegou mas ainda não transmite, quem está transmitindo e quem já se recuperou. Embaixo estão os mosquitos, com a mesma ideia.\nAs setas cruzadas são as picadas: o mosquito infectado passa o vírus para a pessoa, e a pessoa infectada passa para o mosquito.\nOs tempos vêm de três estudos. A maior parte é do Manore e colegas, de 2014, que reuniram os parâmetros do Aedes aegypti para a chikungunya, como os 6 dias transmitindo e os 14 dias de vida do mosquito. Os 3 dias até a pessoa começar a transmitir batem com o estudo do Rudolph, também de 2014. E os 8 dias de incubação no mosquito vêm do Christofferson, medidos para a linhagem do vírus que circula no Brasil.\nA única coisa que eu ajustei foi a quantidade de mosquitos, para dar o mesmo R0 de 3,4 e comparar com o SIR em pé de igualdade.");
 
   // ================= 6a. Uma picada de cada vez =================
   {
@@ -232,7 +232,7 @@ async function icon(name, color) {
       ex += w;
     });
     s.addText("Caso típico; os dias das picadas são ilustrativos.", { x: 5.6, y: 1.75, w: 3.7, h: 0.24, fontSize: 9, italic: true, color: "6B7280", align: "right", valign: "middle", margin: 0, isTextBox: true, objectName: "Nota caso típico" });
-    s.addNotes("Antes de ver a simulação, um jeito simples de entender a diferença entre os dois modelos.\nAqui a gente segue uma pessoa infectada e vê para quem ela passa o vírus. Amarelo é quem pegou mas ainda não transmite, vermelho é quem está transmitindo.\nNo SIR, em cima, a pessoa já transmite no primeiro dia, e o vírus pula direto de uma pessoa para outra.\nNo modelo com mosquito, embaixo, tem duas esperas: três dias até a pessoa começar a transmitir, e oito dias até o vírus se multiplicar dentro do mosquito.\nResultado: no dia 18, o SIR já passou por quatro pessoas, e o modelo com mosquito só por duas. É por isso que a onda com mosquito demora mais.");
+    s.addNotes("Esse slide mostra por que o mosquito deixa tudo mais lento, acompanhando um caso típico dia a dia. Amarelo é quem pegou mas ainda não transmite, vermelho é quem está transmitindo.\nNo SIR, em cima, a pessoa já transmite no primeiro dia, e o vírus passa direto para a próxima pessoa.\nNo modelo com mosquito, embaixo, tem duas esperas: três dias até a pessoa começar a transmitir, e oito dias até o vírus se multiplicar dentro do mosquito.\nNo dia 18, o SIR já passou por quatro pessoas, e o modelo com mosquito só por duas. Por isso a onda com mosquito demora mais.");
   }
 
   // ================= 6b. Simulação =================
@@ -265,7 +265,7 @@ async function icon(name, color) {
     s.addText(k, { x: 7.2, y: 3.8 + i * 0.36, w: 1.1, h: 0.3, fontSize: 11, bold: true, color: cor, valign: "middle", margin: 0, isTextBox: true, objectName: "Tamanho " + k });
     s.addText(v, { x: 8.3, y: 3.8 + i * 0.36, w: 1.0, h: 0.3, fontSize: 15, bold: true, color: cor, align: "right", valign: "middle", margin: 0, isTextBox: true, objectName: "Tamanho valor " + k });
   });
-  s.addNotes("Agora dá para ver os dois modelos rodando juntos, dia a dia. Vermelho é o SIR, azul é o modelo com mosquito, e os pontos são os casos de Recife.\nOlhem o gráfico de cima: o SIR estoura rápido, com pico no dia 38. O azul demora bem mais, porque o vírus precisa passar pelo mosquito. O pico vem no dia 271, perto do que aconteceu em Recife.\nAgora o de baixo: os dois terminam com 95% da cidade infectada. E a pesquisa mediu 35,7%.\nEntão o mosquito acertou o tempo, mas não o tamanho. Esse é o resultado principal do trabalho.");
+  s.addNotes("Aqui estão os dois modelos rodando juntos, dia a dia. Vermelho é o SIR, azul é o modelo com mosquito, e os pontos são os casos de Recife.\nEm cima, o SIR chega ao pico no dia 38. O azul demora bem mais, porque o vírus precisa passar pelo mosquito, e o pico vem no dia 271, perto do que aconteceu em Recife.\nEmbaixo, os dois terminam com 95% da cidade infectada, enquanto a pesquisa mediu 35,7%.\nEntão, com o mosquito, o pico chega numa época parecida com a real, mas o número de infectados continua quase três vezes maior do que o medido.");
 
   // ================= 7. Implementação =================
   s = pres.addSlide({ masterName: L("Metodologia"), sectionTitle: "Metodologia" });
@@ -290,7 +290,7 @@ async function icon(name, color) {
     s.addText([{ text: t + ": ", options: { bold: true, color: C.text2 } }, { text: b, options: { color: C.text1 } }], { x: 1.0, y, w: 5.3, h: 0.52, fontSize: 12, valign: "middle", margin: 0, isTextBox: true, objectName: "Conferência " + (i + 1) });
   });
   panel(s, { x: 6.6, y: 3.05, w: 2.9, h: 1.95, label: "REPRODUTÍVEL", title: "Se um número diverge, o script para", body: "github.com/ledrods/\nepidemiologia-computacional-sir", name: "Painel reprodutível" });
-  s.addNotes("Sobre a parte de computação: tudo é feito em R, num fluxo só.\nUm script baixa os dados do portal, e outro resolve os modelos e gera os gráficos.\nO que eu quero destacar é a conferência. Antes de gerar qualquer figura, o código testa se o resultado faz sentido pela teoria. Por exemplo, se a população total se mantém e se a velocidade de crescimento bate com a conta feita no papel.\nSe alguma coisa não bate, o script para. E está tudo no repositório: dá para refazer todos os resultados com um comando.");
+  s.addNotes("Na parte da computação, tudo foi feito em R: um script baixa os dados do portal, e outro resolve os modelos e gera os gráficos.\nAntes de gerar qualquer figura, o código confere se o resultado bate com a teoria. Por exemplo, se a população total se mantém, e se a velocidade de crescimento da simulação é a mesma que a fórmula do modelo prevê: a simulação deu 0,0534 por dia, e a fórmula dá 0,0533.\nSe alguma coisa não bate, o script para. Está tudo no repositório, e dá para refazer todos os resultados com um comando.");
 
   // ================= 8. As duas ondas =================
   pres.addSection({ title: "Resultados" });
@@ -302,7 +302,7 @@ async function icon(name, color) {
   const ox = 0.5 + fw + 0.45, ow = 9.5 - ox;
   await card(s, { x: ox, y: 1.6, w: ow, h: 1.55, icon: "FaChartLine", title: "2015 e 2016", body: "0,0208 por dia, dobra em 33 dias. Cresceu de setembro a janeiro, no período seco.", name: "Onda 1" });
   await card(s, { x: ox, y: 3.3, w: ow, h: 1.55, icon: "FaCloudRain", title: "2021", body: "0,0458 por dia, dobra em 15 dias. Cresceu de março a maio, no início das chuvas.", name: "Onda 2" });
-  s.addNotes("Esse gráfico mostra as duas ondas numa escala em que o crescimento exponencial vira uma reta.\nA primeira onda dobrava a cada 33 dias. A de 2021 dobrava a cada 15. Ou seja, cresceu duas vezes mais rápido.\nA faixa azul é o período de chuva, de abril a julho.\nReparem: a primeira onda cresceu no período seco, e a segunda no começo das chuvas. Isso vai ser importante daqui a pouco.");
+  s.addNotes("Esse gráfico mostra as duas ondas numa escala em que o crescimento exponencial vira uma reta.\nNa primeira onda, os casos dobravam a cada 33 dias. Em 2021, dobravam a cada 15, ou seja, a segunda cresceu duas vezes mais rápido.\nA faixa azul é o período de chuva, de abril a julho. A primeira onda cresceu no período seco, e a segunda no começo das chuvas, quando costuma ter mais mosquito. Isso pode ajudar a explicar por que a segunda cresceu mais rápido.");
 
   // ================= 9. R depende do modelo =================
   s = pres.addSlide({ masterName: L("Resultados"), sectionTitle: "Resultados" });
@@ -316,11 +316,11 @@ async function icon(name, color) {
     objectName: "Gráfico de R",
   });
   panel(s, { x: 6.85, y: 1.6, w: 2.65, h: 3.4, label: "POR QUÊ", title: "Com o mosquito, a geração é mais longa", body: "No SIR, uma infecção gera a próxima em cerca de 6 dias. No SEIR-SEI, as latências e a vida do mosquito alongam esse intervalo.", highlight: "A estrutura do modelo muda a leitura dos mesmos dados.", name: "Painel geração" });
-  s.addNotes("Aqui tem uma coisa curiosa. Pela velocidade de crescimento dá para calcular o R, mas o resultado depende do modelo.\nCom a mesma velocidade, o SIR dá um R de 1,12. O modelo com mosquito dá 1,71, porque nele a infecção leva mais tempo para passar de uma pessoa para outra.\nA pesquisa de anticorpos aponta 1,24. E a literatura dizia 3,4.\nOu seja, os mesmos dados contam histórias diferentes dependendo do modelo. Por isso faz sentido calibrar a partir do modelo com mosquito.");
+  s.addNotes("A partir da velocidade de crescimento dá para calcular o R, mas o valor muda conforme o modelo.\nCom a mesma velocidade, o SIR dá um R de 1,12, e o modelo com mosquito dá 1,71, porque nele a infecção leva mais tempo para passar de uma pessoa para outra.\nA pesquisa de anticorpos aponta 1,24, e a literatura falava em 3,4.\nOu seja, os mesmos dados dão resultados diferentes dependendo do modelo. Por isso faz mais sentido calibrar a partir do modelo com mosquito.");
 
   // ================= 10. Nove pontos =================
   s = pres.addSlide({ masterName: L("Resultados"), sectionTitle: "Resultados" });
-  head(s, "RESULTADOS", "Diante de nove pontos, o SIR diverge em seis e o SEIR-SEI em cinco");
+  head(s, "RESULTADOS", "Em nove comparações com Recife, o SIR erra seis e o SEIR-SEI erra cinco");
   const D = "bad", O = "ok", N = "na";
   const linhas = [
     ["Taxa de ataque", "96,2%", D, "95,0%", D, "35,7% no inquérito"],
@@ -350,12 +350,12 @@ async function icon(name, color) {
   });
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 7.75, y: 3.15, w: 1.75, h: 1.75, rectRadius: 0.08, fill: { color: C.text2 }, line: { color: C.text2 }, objectName: "Destaque fundo" });
   s.addText([{ text: "6 de 9", options: { fontFace: "Cambria", bold: true, fontSize: 20, color: C.accent2, breakLine: true } }, { text: "divergências do SIR", options: { fontSize: 10.5, color: C.background1, breakLine: true } }, { text: "5 de 9", options: { fontFace: "Cambria", bold: true, fontSize: 20, color: C.accent2, breakLine: true } }, { text: "do SEIR-SEI", options: { fontSize: 10.5, color: C.background1 } }], { x: 7.9, y: 3.2, w: 1.5, h: 1.65, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "Destaque" });
-  s.addNotes("Aqui eu coloquei os dois modelos diante de nove coisas que a gente observou em Recife. Vermelho é onde o modelo erra, verde é onde acerta.\nO SIR erra seis, o modelo com mosquito erra cinco.\nO ganho está no tempo até o pico. Mas os dois erram o tamanho da epidemia, nenhum dos dois consegue gerar a segunda onda, e os dois tratam todos os distritos da cidade como iguais.\nEntão colocar o mosquito ajudou, mas não resolveu.");
+  s.addNotes("Nessa tabela eu comparo os dois modelos com nove coisas observadas em Recife. Vermelho é onde o modelo erra, verde é onde acerta.\nO SIR erra em seis, e o modelo com mosquito erra em cinco.\nO ganho está no tempo até o pico. Mas os dois erram o tamanho da epidemia, nenhum consegue gerar a segunda onda, e os dois tratam todos os distritos da cidade como iguais.\nEntão colocar o mosquito ajudou, mas não resolveu.");
 
   // ================= 11. Discussão =================
   pres.addSection({ title: "Discussão" });
   s = pres.addSlide({ masterName: L("Discussão"), sectionTitle: "Discussão" });
-  head(s, "DISCUSSÃO", "Três candidatos para o que falta no modelo");
+  head(s, "DISCUSSÃO", "O que pode estar faltando no modelo");
   const cands = [
     ["FaCloudRain", "Sazonalidade do mosquito", "A primeira onda cresceu no período seco e a de 2021 no início das chuvas. Abril a julho concentram cerca de 60% da chuva anual."],
     ["FaMapLocationDot", "Diferenças entre grupos", "A razão entre as ondas foi de 0,72 a 2,57 entre os distritos, contra 1,6 na cidade, e o inquérito mostra estratos diferentes."],
@@ -367,7 +367,7 @@ async function icon(name, color) {
   }
   box(s, 0.5, 4.08, 9.0, 0.92, "Limitações", C.background2);
   s.addText([{ text: "LIMITAÇÕES   ", options: { bold: true, fontSize: 9, charSpacing: 1, color: C.accent3 } }, { text: "Códigos de distrito 546 e 547 sem identificação no dicionário do portal; população do Censo 2022, posterior às ondas; parte do crescimento das notificações pode ser atenção crescente dos serviços.", options: { fontSize: 11.5, color: C.text1 } }], { x: 0.75, y: 4.1, w: 8.5, h: 0.88, valign: "middle", margin: 0, isTextBox: true, objectName: "Limitações texto" });
-  s.addNotes("E o que falta? A gente vê três suspeitos.\nO primeiro é a estação do ano. O número de mosquitos muda com a chuva, e uma queda pode encerrar a onda antes de todo mundo se infectar. Isso também explicaria por que 2021, que veio com as chuvas, foi mais rápida.\nO segundo é que a cidade não é igual: cada distrito teve uma onda diferente.\nO terceiro é a notificação. Só uma parte dos casos chega ao sistema, e isso pode ter mudado entre 2016, com a microcefalia, e 2021, com a covid.");
+  s.addNotes("O que falta no modelo? Os dados apontam três possibilidades.\nA primeira é a estação do ano. O número de mosquitos muda com a chuva, e uma queda pode encerrar a onda antes de todo mundo se infectar. Isso também combina com o que a gente viu nas duas ondas: a de 2021, que veio com as chuvas, cresceu mais rápido.\nA segunda é que a cidade não é homogênea: cada distrito teve uma onda diferente.\nA terceira é a notificação. Só uma parte dos casos chega ao sistema, e isso pode ter mudado muito entre 2016, na época da microcefalia, e 2021, com a covid.");
 
   // ================= 11b. Controle do mosquito =================
   {
@@ -397,17 +397,17 @@ async function icon(name, color) {
     });
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 7.2, y: 3.95, w: 2.1, h: 0.85, rectRadius: 0.08, fill: { color: "1E2F52" }, line: { color: "1E2F52" }, objectName: "Destaque limite" });
     s.addText([{ text: "Limite: 70,6%", options: { bold: true, fontSize: 15, color: "F2B544", breakLine: true } }, { text: "acima disso, o R fica abaixo de 1", options: { fontSize: 10, color: "FFFFFF" } }], { x: 7.3, y: 3.98, w: 1.9, h: 0.8, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "Destaque limite texto" });
-    s.addNotes("Agora uma pergunta prática: e se a gente reduzir os mosquitos desde o começo?\nÉ o mesmo modelo, com quatro cenários. Azul é sem controle, amarelo é com metade dos mosquitos, e roxo e verde são com 70% e 80% a menos.\nCom metade dos mosquitos a onda ainda vem, só que mais tarde e menor: 67% da cidade em vez de 95%.\nCom 70% a menos, ela quase não sai do lugar: em três anos são umas 60 pessoas. Com 80% a menos, ela não acontece.\nO limite fica em 70,6%. Acima disso, cada pessoa infectada passa o vírus, em média, para menos de uma pessoa, e o surto acaba sozinho.");
+    s.addNotes("Eu também simulei o que acontece se os mosquitos forem reduzidos desde o começo.\nÉ o mesmo modelo, só que com quatro cenários: azul sem controle, amarelo com metade dos mosquitos, e roxo e verde com 70% e 80% a menos.\nCom metade dos mosquitos, a onda ainda vem, só que mais tarde e menor: 67% da cidade em vez de 95%.\nCom 70% a menos, ela quase não cresce: em três anos são umas 60 pessoas. Com 80% a menos, ela nem acontece.\nO limite fica em 70,6%. Acima disso, cada pessoa infectada passa o vírus, em média, para menos de uma pessoa, e o surto acaba sozinho.");
   }
 
   // ================= 12. Conclusão =================
   pres.addSection({ title: "Conclusão" });
   s = pres.addSlide({ masterName: L("Conclusão"), sectionTitle: "Conclusão" });
-  head(s, "CONCLUSÃO", "O mosquito acerta o tempo da epidemia, mas não o tamanho");
+  head(s, "CONCLUSÃO", "O mosquito explica a demora do pico, mas não o número de infectados");
   await card(s, { x: 0.5, y: 1.6, w: 5.9, h: 1.6, icon: "FaCircleCheck", title: "Tempo até o pico", body: "SEIR-SEI: 271 dias. Recife: pelo menos 217. SIR: 38.", note: "A latência e o mosquito corrigem a ordem de grandeza.", name: "Conclusão tempo" });
   await card(s, { x: 0.5, y: 3.4, w: 5.9, h: 1.6, icon: "FaScaleBalanced", title: "Tamanho da epidemia", body: "Ajustado ao crescimento observado, o SEIR-SEI chega a 67,6% de infectados, quase o dobro dos 35,7% do inquérito.", name: "Conclusão tamanho" });
   panel(s, { x: 6.7, y: 1.6, w: 2.8, h: 3.4, label: "PRÓXIMOS PASSOS", title: "Do diagnóstico à calibração", body: "1. Calibrar a primeira onda com mosquitos sazonais e o inquérito como restrição.\n2. Modelo por grupos da cidade.\n3. Cenários de controle vetorial.", highlight: "Eficácia crítica do controle: 70,6%.", name: "Painel próximos passos" });
-  s.addNotes("Fechando: do jeito que estão, nenhum dos dois modelos acerta ao mesmo tempo a velocidade e o tamanho da primeira onda.\nO mosquito resolve o tempo, mas não o tamanho. Mesmo ajustado aos dados, o modelo ainda dá quase o dobro de infectados que a pesquisa mediu.\nO próximo passo é colocar a variação do mosquito ao longo do ano e usar a pesquisa de anticorpos para calibrar.\nE, como vimos no controle, cortar mais de 70% dos mosquitos já impediria o surto.");
+  s.addNotes("Para concluir: do jeito que estão, nenhum dos dois modelos acerta ao mesmo tempo a velocidade e o tamanho da primeira onda.\nCom o mosquito, o pico chega numa época parecida com a real. Mas, mesmo ajustando o modelo aos dados, ele ainda dá quase o dobro de infectados que a pesquisa mediu.\nComo próximo passo, quero colocar a variação do mosquito ao longo do ano e usar a pesquisa de anticorpos na calibração.\nE, pelo cenário de controle, reduzir mais de 70% dos mosquitos já seria suficiente para impedir o surto.");
 
   // ================= 13. Encerramento =================
   s = pres.addSlide({ masterName: "CAPA", sectionTitle: "Conclusão" });
@@ -418,7 +418,7 @@ async function icon(name, color) {
   s.addText("github.com/ledrods/epidemiologia-computacional-sir", { x: 2.95, y: 3.3, w: 4.7, h: 0.6, fontSize: 13, bold: true, color: C.background1, valign: "middle", margin: 0, isTextBox: true, objectName: "Repositório" });
   s.addText("Leandro Cesar · Orientadora: Profa. Silvana Bocanegra", { x: 1.0, y: 4.2, w: 8, h: 0.3, align: "center", fontSize: 11.5, color: C.text2, margin: 0, isTextBox: true, objectName: "Créditos" });
   s.addText("Uso de IA declarado no artigo: correção do texto, escrita e revisão do código e conferência das referências.", { x: 1.0, y: 4.75, w: 8, h: 0.3, align: "center", fontSize: 9.5, italic: true, color: C.text1, margin: 0, isTextBox: true, objectName: "Declaração de IA" });
-  s.addNotes("É isso. O código, os dados e o artigo estão no repositório do link.\nO uso de inteligência artificial está declarado no artigo, como a disciplina pede.\nObrigado, e fico à disposição para perguntas.");
+  s.addNotes("É isso. Obrigado pela atenção.");
 
   await pres.writeFile({ fileName: "apresentacao_chikungunya.pptx" });
   await applyTheme("apresentacao_chikungunya.pptx", THEME);
