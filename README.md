@@ -132,7 +132,7 @@ figures/              figuras geradas
 results/              tabelas geradas em CSV
 proposta/             proposta de projeto no template BSI, em LaTeX, como registro
 artigo/               artigo final no template SBC (entrega de 14/12/2026)
-apresentacao/         slides do workshop de 17/12/2026 e o script que gera a animação
+apresentacao/         slides do workshop de 17/12/2026 e os scripts que geram as três animações
 prompts/              prompts de IA usados a partir de 10/12/2026
 paper/                mini paper da entrega do Módulo I, mantido como registro
 ```
