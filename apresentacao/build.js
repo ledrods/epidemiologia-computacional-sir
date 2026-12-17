@@ -307,16 +307,31 @@ async function icon(name, color) {
   // ================= 9. R depende do modelo =================
   s = pres.addSlide({ masterName: L("Resultados"), sectionTitle: "Resultados" });
   head(s, "RESULTADOS", "O mesmo crescimento vira números de reprodução diferentes em cada modelo");
-  box(s, 0.5, 1.6, 6.0, 3.4, "Moldura do gráfico de R");
-  s.addChart(pres.charts.BAR, [{ name: "Número de reprodução", labels: ["Média da literatura: 3,40", "Crescimento lido pelo SEIR-SEI: 1,71", "Inquérito sorológico: 1,24", "Crescimento lido pelo SIR: 1,12"], values: [3.4, 1.71, 1.24, 1.12] }], {
-    x: 0.65, y: 1.7, w: 5.7, h: 3.2, barDir: "bar", chartColors: [HEX.blue], showLegend: false, showValue: false,
+  box(s, 0.5, 1.6, 4.5, 3.4, "Moldura do gráfico de R");
+  s.addChart(pres.charts.BAR, [{ name: "Número de reprodução", labels: ["Literatura: 3,40", "SEIR-SEI: 1,71", "Inquérito: 1,24", "SIR: 1,12"], values: [3.4, 1.71, 1.24, 1.12] }], {
+    x: 0.6, y: 1.7, w: 4.3, h: 3.2, barDir: "bar", chartColors: [HEX.blue], showLegend: false, showValue: false,
     catAxisLabelFontSize: 11, catAxisLabelColor: HEX.ink, catAxisLabelFontFace: "+mn-lt", catAxisOrientation: "maxMin",
     valAxisHidden: true, valGridLine: { style: "none" }, catGridLine: { style: "none" }, barGapWidthPct: 60,
     showTitle: true, title: "Número de reprodução de humano para humano", titleFontSize: 12, titleColor: HEX.navy, titleFontFace: "+mn-lt",
     objectName: "Gráfico de R",
   });
-  panel(s, { x: 6.85, y: 1.6, w: 2.65, h: 3.4, label: "POR QUÊ", title: "Com o mosquito, a geração é mais longa", body: "No SIR, uma infecção gera a próxima em cerca de 6 dias. No SEIR-SEI, as latências e a vida do mosquito alongam esse intervalo.", highlight: "A estrutura do modelo muda a leitura dos mesmos dados.", name: "Painel geração" });
-  s.addNotes("A partir da velocidade de crescimento dá para calcular o R, mas o valor muda conforme o modelo.\nCom a mesma velocidade, o SIR dá um R de 1,12, e o modelo com mosquito dá 1,71, porque nele a infecção leva mais tempo para passar de uma pessoa para outra.\nA pesquisa de anticorpos aponta 1,24, e a literatura falava em 3,4.\nOu seja, os mesmos dados dão resultados diferentes dependendo do modelo. Por isso faz mais sentido calibrar a partir do modelo com mosquito.");
+  box(s, 5.25, 1.6, 4.25, 3.4, "Moldura das fórmulas");
+  {
+    const fx = 5.45, fw = 3.9;
+    s.addText("DO CRESCIMENTO AO R", { x: fx, y: 1.72, w: fw, h: 0.22, fontSize: 9, bold: true, charSpacing: 1, color: C.accent2, margin: 0, isTextBox: true, objectName: "Fórmulas rótulo" });
+    s.addText([{ text: "r", options: { italic: true, fontFace: "Cambria" } }, { text: " = 0,0208 por dia, crescimento da primeira onda" }], { x: fx, y: 1.95, w: fw, h: 0.22, fontSize: 10, color: "6B7280", margin: 0, isTextBox: true, objectName: "Fórmulas r" });
+    const linhas = [
+      ["SIR", C.accent3, [{ text: "R = 1 + 6r = 1,12" }], "6 dias transmitindo", 2.25],
+      ["SEIR-SEI", C.accent1, [{ text: "R = (1+3r)(1+6r)(1+5,1r)(1+14r) = 1,71" }], "um parêntese para cada espera: latência, transmissão, incubação e vida do mosquito", 3.0],
+      ["Inquérito", C.text2, [{ text: "1 − a = e" }, { text: "−Ra", options: { superscript: true } }, { text: "   a = 0,357  ⇒  R = 1,24" }], "a = fração da cidade que já se infectou", 3.95],
+    ];
+    linhas.forEach(([rot, cor, formula, legenda, y]) => {
+      s.addText(rot, { x: fx, y, w: fw, h: 0.22, fontSize: 11, bold: true, color: cor, margin: 0, isTextBox: true, objectName: "Fórmula " + rot + " rótulo" });
+      s.addText(formula, { x: fx, y: y + 0.23, w: fw, h: 0.3, fontFace: "Cambria", fontSize: 13, color: C.text1, margin: 0, valign: "middle", isTextBox: true, objectName: "Fórmula " + rot });
+      s.addText(legenda, { x: fx, y: y + 0.54, w: fw, h: 0.36, fontSize: 9.5, italic: true, color: "6B7280", valign: "top", margin: 0, isTextBox: true, objectName: "Fórmula " + rot + " legenda" });
+    });
+  }
+  s.addNotes("A partir da velocidade de crescimento dá para calcular o R, mas a conta depende do modelo.\nNo SIR a conta é simples: o R é 1 mais a velocidade vezes os 6 dias que a pessoa passa transmitindo. A primeira onda crescia uns 2% por dia, então dá 1 mais 0,02 vezes 6, que é 1,12.\nNo modelo com mosquito é a mesma ideia, só que agora tem quatro esperas no caminho: os 3 dias até a pessoa transmitir, os 6 dias transmitindo, a incubação no mosquito e a vida dele. Cada espera vira um parêntese, e multiplicando tudo dá 1,71. A incubação aparece como 5,1 dias, e não 8, porque parte dos mosquitos morre antes de terminar. Para quem é da matemática: isso é o mesmo que o maior autovalor do sistema linearizado, só que escrito por etapas.\nA pesquisa de anticorpos usa outra fórmula, a do tamanho final: a fração de quem escapou da doença é e elevado a menos R vezes a fração de quem pegou. Com 35,7% infectados, o R que fecha essa conta é 1,24. E a literatura falava em 3,4.\nOu seja, os mesmos dados dão resultados diferentes dependendo do modelo. Por isso faz mais sentido calibrar a partir do modelo com mosquito.");
 
   // ================= 10. Nove pontos =================
   s = pres.addSlide({ masterName: L("Resultados"), sectionTitle: "Resultados" });
@@ -395,9 +410,14 @@ async function icon(name, color) {
       s.addText(r, { x: 8.15, y, w: 0.45, h: 0.3, fontSize: 12, color: cor, align: "right", valign: "middle", margin: 0, isTextBox: true, objectName: "Controle R " + k });
       s.addText(a, { x: 8.65, y, w: 0.65, h: 0.3, fontSize: 15, bold: true, color: cor, align: "right", valign: "middle", margin: 0, isTextBox: true, objectName: "Controle ataque " + k });
     });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 7.2, y: 3.95, w: 2.1, h: 0.85, rectRadius: 0.08, fill: { color: "1E2F52" }, line: { color: "1E2F52" }, objectName: "Destaque limite" });
-    s.addText([{ text: "Limite: 70,6%", options: { bold: true, fontSize: 15, color: "F2B544", breakLine: true } }, { text: "acima disso, o R fica abaixo de 1", options: { fontSize: 10, color: "FFFFFF" } }], { x: 7.3, y: 3.98, w: 1.9, h: 0.8, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "Destaque limite texto" });
-    s.addNotes("Eu também simulei o que acontece se os mosquitos forem reduzidos desde o começo.\nÉ o mesmo modelo, só que com quatro cenários: azul sem controle, amarelo com metade dos mosquitos, e roxo e verde com 70% e 80% a menos.\nCom metade dos mosquitos, a onda ainda vem, só que mais tarde e menor: 67% da cidade em vez de 95%.\nCom 70% a menos, ela quase não cresce: em três anos são umas 60 pessoas. Com 80% a menos, ela nem acontece.\nO limite fica em 70,6%. Acima disso, cada pessoa infectada passa o vírus, em média, para menos de uma pessoa, e o surto acaba sozinho.");
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 7.2, y: 3.85, w: 2.1, h: 1.02, rectRadius: 0.08, fill: { color: "1E2F52" }, line: { color: "1E2F52" }, objectName: "Destaque limite" });
+    s.addText([
+      { text: "Limite", options: { bold: true, fontSize: 10, color: "F2B544", breakLine: true } },
+      { text: "(1 − e) × 3,4 < 1", options: { fontFace: "Cambria", fontSize: 12, color: "FFFFFF", breakLine: true } },
+      { text: "e > 1 − 1/3,4 = 70,6%", options: { fontFace: "Cambria", bold: true, fontSize: 12.5, color: "F2B544", breakLine: true } },
+      { text: "e = fração de mosquitos cortada", options: { fontSize: 8.5, italic: true, color: "DCE3EC" } },
+    ], { x: 7.25, y: 3.88, w: 2.0, h: 0.96, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "Destaque limite texto" });
+    s.addNotes("Eu também simulei o que acontece se os mosquitos forem reduzidos desde o começo.\nÉ o mesmo modelo, só que com quatro cenários: azul sem controle, amarelo com metade dos mosquitos, e roxo e verde com 70% e 80% a menos.\nCom metade dos mosquitos, a onda ainda vem, só que mais tarde e menor: 67% da cidade em vez de 95%.\nCom 70% a menos, ela quase não cresce: em três anos são umas 60 pessoas. Com 80% a menos, ela nem acontece.\nO limite fica em 70,6%, e dá para ver de onde vem esse número. Cortar uma fração e dos mosquitos multiplica o R por 1 menos e. Para o surto não crescer, esse R novo tem que ficar abaixo de 1. Com o R de 3,4, isso dá e maior que 1 menos 1 sobre 3,4, que é 70,6%.\nAcima disso, cada pessoa infectada passa o vírus, em média, para menos de uma pessoa, e o surto acaba sozinho.");
   }
 
   // ================= 12. Conclusão =================
