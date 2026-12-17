@@ -308,13 +308,18 @@ async function icon(name, color) {
   s = pres.addSlide({ masterName: L("Resultados"), sectionTitle: "Resultados" });
   head(s, "RESULTADOS", "O mesmo crescimento vira números de reprodução diferentes em cada modelo");
   box(s, 0.5, 1.6, 4.5, 3.4, "Moldura do gráfico de R");
-  s.addChart(pres.charts.BAR, [{ name: "Número de reprodução", labels: ["Literatura: 3,40", "SEIR-SEI: 1,71", "Inquérito: 1,24", "SIR: 1,12"], values: [3.4, 1.71, 1.24, 1.12] }], {
-    x: 0.6, y: 1.7, w: 4.3, h: 3.2, barDir: "bar", chartColors: [HEX.blue], showLegend: false, showValue: false,
-    catAxisLabelFontSize: 11, catAxisLabelColor: HEX.ink, catAxisLabelFontFace: "+mn-lt", catAxisOrientation: "maxMin",
-    valAxisHidden: true, valGridLine: { style: "none" }, catGridLine: { style: "none" }, barGapWidthPct: 60,
-    showTitle: true, title: "Número de reprodução de humano para humano", titleFontSize: 12, titleColor: HEX.navy, titleFontFace: "+mn-lt",
-    objectName: "Gráfico de R",
+  // barras feitas com formas: o gráfico nativo perde os rótulos ao virar Google Slides
+  s.addText("Número de reprodução de humano para humano", { x: 0.65, y: 1.72, w: 4.2, h: 0.3, fontSize: 12, bold: true, color: C.text2, align: "center", margin: 0, isTextBox: true, objectName: "Barras título" });
+  const barras = [["Literatura", 3.4, "3,40", "9CA3AF"], ["SEIR-SEI", 1.71, "1,71", HEX.blue], ["Inquérito", 1.24, "1,24", HEX.navy], ["SIR", 1.12, "1,12", "B5452F"]];
+  const bx = 1.85, escala = 2.45 / 3.4;
+  barras.forEach(([rot, v, txt, cor], i) => {
+    const y = 2.25 + i * 0.66;
+    s.addText(rot, { x: 0.65, y, w: 1.1, h: 0.42, fontSize: 12, bold: true, color: cor, align: "right", valign: "middle", margin: 0, isTextBox: true, objectName: "Barra " + rot + " rótulo" });
+    s.addShape(pres.shapes.RECTANGLE, { x: bx, y, w: v * escala, h: 0.42, fill: { color: cor }, line: { color: cor }, objectName: "Barra " + rot });
+    s.addText(txt, { x: bx + v * escala + 0.08, y, w: 0.6, h: 0.42, fontSize: 13, bold: true, color: cor, valign: "middle", margin: 0, isTextBox: true, objectName: "Barra " + rot + " valor" });
   });
+  s.addShape(pres.shapes.LINE, { x: bx + escala, y: 2.15, w: 0, h: 2.65, line: { color: "6B7280", width: 1, dashType: "dash" }, objectName: "Linha R igual a 1" });
+  s.addText("R = 1", { x: bx + escala - 0.3, y: 4.78, w: 0.6, h: 0.18, fontSize: 9, color: "6B7280", align: "center", margin: 0, isTextBox: true, objectName: "Rótulo R igual a 1" });
   box(s, 5.25, 1.6, 4.25, 3.4, "Moldura das fórmulas");
   {
     const fx = 5.45, fw = 3.9;
